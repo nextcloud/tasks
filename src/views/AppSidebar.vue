@@ -324,7 +324,6 @@ import Pencil from 'vue-material-design-icons/PencilOutline.vue'
 import Percent from 'vue-material-design-icons/Percent.vue'
 import Pin from 'vue-material-design-icons/PinOutline.vue'
 import PinOff from 'vue-material-design-icons/PinOffOutline.vue'
-import Star from 'vue-material-design-icons/StarOutline.vue'
 import TextBoxOutline from 'vue-material-design-icons/TextBoxOutline.vue'
 import Repeat from 'vue-material-design-icons/Repeat.vue'
 import Undo from 'vue-material-design-icons/Undo.vue'
@@ -359,7 +358,6 @@ export default {
 		Pin,
 		Repeat,
 		PinOff,
-		Star,
 		TextBoxOutline,
 		Undo,
 		Web,
