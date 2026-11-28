@@ -33,6 +33,7 @@
  */
 'use strict'
 
+import { showError } from '@nextcloud/dialogs'
 import client from '../services/cdav.js'
 import Task from '../models/task.js'
 import { isParentInList, searchSubTasks } from './storeHelper.js'
@@ -823,11 +824,21 @@ const actions = {
 				}
 				// We don't want to lose the url information
 				// so we need to parse one by one
-				const tasks = response.map(item => {
-					const task = new Task(item.data, calendar)
-					task.dav = item
-					return task
+				const tasks = []
+				let failedTasks = 0
+				response.forEach(item => {
+					try {
+						const task = new Task(item.data, calendar)
+						task.dav = item
+						tasks.push(task)
+					} catch (error) {
+						failedTasks++
+						console.error('Could not load task from ' + item.url, error)
+					}
 				})
+				if (failedTasks > 0) {
+					showError(t('tasks', 'One or more tasks could not be loaded because their calendar data is invalid.'))
+				}
 
 				// Initialize subtasks so we don't have to search for them on every change.
 				// We do have to manually adjust this list when a task is added, deleted or moved.
