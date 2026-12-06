@@ -89,6 +89,24 @@ END:VCALENDAR`
 		expect(task.vtodo.getFirstProperty('rrule').toICALString()).toEqual('RRULE:FREQ=MONTHLY')
 	})
 
+	it('Should normalize the RRULE value after a quoted parameter with a colon', () => {
+		const source = 'provider:BYMONTHDAY=,24'
+		const vcalendar = `BEGIN:VCALENDAR
+VERSION:2.0
+BEGIN:VTODO
+UID:quoted-rrule-param
+DTSTAMP:20261018T000000Z
+DTSTART:20261001T020000Z
+RRULE;X-SOURCE="${source}":FREQ=MONTHLY;BYMONTHDAY=,24
+SUMMARY:Repro
+END:VTODO
+END:VCALENDAR`
+		const task = new Task(vcalendar, {})
+
+		expect(task.recurrenceRule.byMonthDay).toEqual([24])
+		expect(task.vtodo.getFirstProperty('rrule').getParameter('x-source')).toEqual(source)
+	})
+
 	it('Should leave RRULE-like text in other properties unchanged', () => {
 		const url = 'https://example.test/inspect?RRULE:FREQ=MONTHLY;BYMONTHDAY=,24'
 		const vcalendar = `BEGIN:VCALENDAR
