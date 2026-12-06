@@ -37,16 +37,24 @@ import {
 /**
  * Removes empty values from BYMONTHDAY lists before parsing. Some CalDAV
  * clients send values such as `BYMONTHDAY=,24`, which ical.js rejects.
+ * Content lines are unfolded first so folded RRULE lines are handled too,
+ * and only lines that start with the RRULE property are changed.
  * @param {string} vcalendar The vCalendar data
  * @return {string}
  */
 function normalizeEmptyByMonthDayValues(vcalendar) {
-	return vcalendar.replace(/(RRULE(?:;[^:\r\n]*)?:)([^\r\n]*)/gi, (line, prefix, rule) => {
-		return prefix + rule.replace(/(^|;)BYMONTHDAY=([^;]*)/i, (part, separator, days) => {
-			const normalizedDays = days.split(',').filter(Boolean).join(',')
-			return normalizedDays ? `${separator}BYMONTHDAY=${normalizedDays}` : ''
+	return vcalendar
+		.replace(/\r?\n[ \t]/g, '')
+		.replace(/^(RRULE(?:;[^:\r\n]*)?:)([^\r\n]*)/gim, (line, prefix, rule) => {
+			return prefix + rule.replace(/(^|;)BYMONTHDAY=([^;]*)(;?)/i, (part, separator, days, next) => {
+				const normalizedDays = days.split(',').filter(Boolean).join(',')
+				if (normalizedDays) {
+					return `${separator}BYMONTHDAY=${normalizedDays}${next}`
+				}
+				// Drop the part together with one delimiter so no empty part remains.
+				return separator && next ? ';' : ''
+			})
 		})
-	})
 }
 
 export default class Task {

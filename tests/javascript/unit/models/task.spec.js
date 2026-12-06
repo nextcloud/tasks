@@ -60,6 +60,51 @@ END:VCALENDAR`
 		expect(task.recurrenceRule.byMonthDay).toEqual([24])
 	})
 
+	it('Should parse a folded RRULE with an empty BYMONTHDAY value', () => {
+		const vcalendar = 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VTODO\r\nUID:folded-month-day\r\n'
+			+ 'DTSTAMP:20261018T000000Z\r\nDTSTART:20261001T020000Z\r\n'
+			+ 'RRULE:FREQ=MONTHLY;\r\n BYMONTHDAY=,24\r\n'
+			+ 'SUMMARY:Repro\r\nEND:VTODO\r\nEND:VCALENDAR'
+		const task = new Task(vcalendar, {})
+
+		expect(task.isRecurring).toEqual(true)
+		expect(task.recurrenceRule.byMonthDay).toEqual([24])
+	})
+
+	it('Should drop a leading BYMONTHDAY part with only empty values', () => {
+		const vcalendar = `BEGIN:VCALENDAR
+VERSION:2.0
+BEGIN:VTODO
+UID:leading-empty-month-day
+DTSTAMP:20261018T000000Z
+DTSTART:20261001T020000Z
+RRULE:BYMONTHDAY=,;FREQ=MONTHLY
+SUMMARY:Repro
+END:VTODO
+END:VCALENDAR`
+		const task = new Task(vcalendar, {})
+
+		expect(task.isRecurring).toEqual(true)
+		expect(task.recurrenceRule.frequency).toEqual('MONTHLY')
+		expect(task.vtodo.getFirstProperty('rrule').toICALString()).toEqual('RRULE:FREQ=MONTHLY')
+	})
+
+	it('Should leave RRULE-like text in other properties unchanged', () => {
+		const url = 'https://example.test/inspect?RRULE:FREQ=MONTHLY;BYMONTHDAY=,24'
+		const vcalendar = `BEGIN:VCALENDAR
+VERSION:2.0
+BEGIN:VTODO
+UID:url-with-rrule-text
+DTSTAMP:20261018T000000Z
+URL:${url}
+SUMMARY:Repro
+END:VTODO
+END:VCALENDAR`
+		const task = new Task(vcalendar, {})
+
+		expect(task.vtodo.getFirstPropertyValue('url')).toEqual(url)
+	})
+
 	it('Should set status to "COMPLETED" on completion.', () => {
 		const task = new Task(loadICS('vcalendars/vcalendar-default'), {})
 		task.complete = 100
