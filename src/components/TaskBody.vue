@@ -486,6 +486,16 @@ export default {
 		},
 	},
 
+	watch: {
+		'$route.params.taskId'() {
+			this.scrollToOpenTask()
+		},
+	},
+
+	mounted() {
+		this.scrollToOpenTask()
+	},
+
 	created() {
 		if (!this.task.loadedCompleted && this.$route.params.taskId === this.task.uri) {
 			this.getTasksFromCalendar({ calendar: this.task.calendar, completed: true, related: this.task.uid })
@@ -554,6 +564,18 @@ export default {
 		 * @return {boolean} If the task matches
 		 */
 		searchSubTasks,
+
+		/**
+		 * Scrolls a task opened by a direct link or unified search into view.
+		 */
+		scrollToOpenTask() {
+			if (!this.isTaskOpen()) {
+				return
+			}
+			this.$nextTick(() => {
+				this.$refs.taskItem?.scrollIntoView({ block: 'nearest' })
+			})
+		},
 
 		/**
 		 * Checks whether the task is currently open in the details view
