@@ -69,6 +69,7 @@ OC.L10N.register(
     "Delete permanently" : "Ezabatu betirako",
     "_Elements in the trash bin are deleted after {numDays} day_::_Elements in the trash bin are deleted after {numDays} days_" : ["Zakarrontziko elementuak egun {numDays} igaro ondoren ezabatzen dira","Zakarrontziko elementuak {numDays} egun igaro ondoren ezabatzen dira"],
     "Cancel" : "Ezeztatu",
+    "No reminders" : "Gogorarazpenik ez",
     "Notification" : "Jakinarazpena",
     "Email" : "Posta elektronikoa",
     "Audio notification" : "Audio jakinarazpena",
