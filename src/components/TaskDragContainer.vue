@@ -168,6 +168,19 @@ export default {
 			if ($event.to !== $event.from) {
 				return
 			}
+			if ($event.newIndex === $event.oldIndex) {
+				return
+			}
+			if (this.sortOrder !== 'manual') {
+				const sortedTasks = sort([...this.tasks], this.sortOrder, this.sortDirection)
+				sortedTasks.splice($event.newIndex, 0, sortedTasks.splice($event.oldIndex, 1)[0])
+				if (this.sortDirection) {
+					sortedTasks.reverse()
+				}
+				sortedTasks.forEach((task, order) => this.setSortOrder({ task, order }))
+				this.$store.dispatch('setSetting', { type: 'sortOrder', value: 'manual' })
+				return
+			}
 			/**
 			 * We have to adjust the sortOrder property of the tasks
 			 * to achieve the desired sort order.
