@@ -10,7 +10,6 @@ OC.L10N.register(
     "Completed" : "Ferdig",
     "Tasks" : "Oppgaver",
     "The Tasks app for Nextcloud" : "Oppgave-appen for Nextcloud",
-    "Once enabled, a new Tasks menu will appear in your Nextcloud apps menu. From there you can add and delete tasks, edit their title, description, start and due dates and mark them as important. Tasks can be shared between users. Tasks can be synchronized using CalDav (each task list is linked to an Nextcloud calendar, to sync it to your local client: Thunderbird, Evolution, KDE Kontact, iCal … - just add the calendar as a remote calendar in your client). You can download your tasks as ICS files using the download button for each calendar." : "Når den er aktivert, vises en ny oppgavemeny i Nextcloud-appmenyen. Derfra kan du legge til og slette oppgaver, redigere tittel, beskrivelse, start- og forfallsdatoer og merke dem som viktige. Oppgaver kan deles mellom brukere. Oppgaver kan synkroniseres ved hjelp av CalDav (hver oppgaveliste er knyttet til en Nextcloud-kalender, for å synkronisere den til din lokale klient: Thunderbird, Evolution, KDE Kontact, iCal ... - bare legg til kalenderen som en ekstern kalender i klienten din). Du kan laste ned oppgavene dine som ICS-filer ved å bruke nedlastingsknappen for hver kalender.",
     "Hidden" : "Skjult",
     "Visible" : "Synlig",
     "Automatic" : "Automatisk",

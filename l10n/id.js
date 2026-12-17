@@ -10,7 +10,6 @@ OC.L10N.register(
     "Completed" : "Selesai",
     "Tasks" : "Tugas",
     "The Tasks app for Nextcloud" : "Aplikasi Tugas untuk Nextcloud",
-    "Once enabled, a new Tasks menu will appear in your Nextcloud apps menu. From there you can add and delete tasks, edit their title, description, start and due dates and mark them as important. Tasks can be shared between users. Tasks can be synchronized using CalDav (each task list is linked to an Nextcloud calendar, to sync it to your local client: Thunderbird, Evolution, KDE Kontact, iCal … - just add the calendar as a remote calendar in your client). You can download your tasks as ICS files using the download button for each calendar." : "Setelah diaktifkan, menu Tugas baru akan muncul di menu aplikasi Nextcloud Anda. Dari sana Anda dapat menambah dan menghapus tugas, mengedit judul, deskripsi, tanggal mulai dan jatuh tempo, serta menandainya sebagai penting. Tugas dapat dibagikan antar pengguna. Tugas dapat disinkronkan menggunakan CalDav (setiap daftar tugas ditautkan ke kalender Nextcloud, untuk menyinkronkannya ke klien lokal Anda: Thunderbird, Evolution, KDE Kontact, iCal … - cukup tambahkan kalender tersebut sebagai kalender jarak jauh di klien Anda). Anda dapat mengunduh tugas Anda sebagai file ICS menggunakan tombol unduh untuk setiap kalender.",
     "Hidden" : "Tersembunyi",
     "Visible" : "Terlihat",
     "Automatic" : "Otomatis",

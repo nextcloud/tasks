@@ -8,7 +8,6 @@
     "Completed" : "Finalizate",
     "Tasks" : "Sarcini",
     "The Tasks app for Nextcloud" : "Aplicația Tasks pentru Nextcloud",
-    "Once enabled, a new Tasks menu will appear in your Nextcloud apps menu. From there you can add and delete tasks, edit their title, description, start and due dates and mark them as important. Tasks can be shared between users. Tasks can be synchronized using CalDav (each task list is linked to an Nextcloud calendar, to sync it to your local client: Thunderbird, Evolution, KDE Kontact, iCal … - just add the calendar as a remote calendar in your client). You can download your tasks as ICS files using the download button for each calendar." : "Odată activată, în meniul de aplicații Nextcloud va apărea un nou meniu Tasks. De acolo poți adăuga și șterge sarcini, le poți edita titlul, descrierea, data de început și data scadenței și le poți marca drept importante. Sarcinile pot fi partajate între utilizatori. Sarcinile pot fi sincronizate prin CalDAV (fiecare listă de sarcini este legată de un calendar Nextcloud; pentru a o sincroniza cu clientul local – Thunderbird, Evolution, KDE Kontact, iCal… – adaugă calendarul ca un calendar la distanță în client). Îți poți descărca sarcinile ca fișiere ICS folosind butonul de descărcare al fiecărui calendar.",
     "Hidden" : "Ascuns",
     "Visible" : "Vizibil",
     "Automatic" : "Automat",

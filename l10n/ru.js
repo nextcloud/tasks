@@ -10,7 +10,6 @@ OC.L10N.register(
     "Completed" : "Выполнено",
     "Tasks" : "Задачи",
     "The Tasks app for Nextcloud" : "Приложение «Задачи» для Nextcloud",
-    "Once enabled, a new Tasks menu will appear in your Nextcloud apps menu. From there you can add and delete tasks, edit their title, description, start and due dates and mark them as important. Tasks can be shared between users. Tasks can be synchronized using CalDav (each task list is linked to an Nextcloud calendar, to sync it to your local client: Thunderbird, Evolution, KDE Kontact, iCal … - just add the calendar as a remote calendar in your client). You can download your tasks as ICS files using the download button for each calendar." : "После включения в меню приложений Nextcloud появится пункт «Задачи». В нём можно создавать и удалять задачи, менять их название, описание, дату начала и срок, отмечать задачи как важные. Задачами можно делиться с другими пользователями. Задачи синхронизируются по CalDAV: каждый список задач связан с календарём Nextcloud, и чтобы синхронизировать его с локальным клиентом (Thunderbird, Evolution, KDE Kontact, iCal…), добавьте этот календарь в клиент как удалённый. Задачи можно скачать в виде файлов ICS кнопкой скачивания у каждого календаря.",
     "Hidden" : "Скрывать",
     "Visible" : "Показывать",
     "Automatic" : "Автоматически",

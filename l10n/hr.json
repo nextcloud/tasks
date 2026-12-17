@@ -8,7 +8,6 @@
     "Completed" : "Završeno",
     "Tasks" : "Zadaci",
     "The Tasks app for Nextcloud" : "Aplikacija Zadaci za Nextcloud",
-    "Once enabled, a new Tasks menu will appear in your Nextcloud apps menu. From there you can add and delete tasks, edit their title, description, start and due dates and mark them as important. Tasks can be shared between users. Tasks can be synchronized using CalDav (each task list is linked to an Nextcloud calendar, to sync it to your local client: Thunderbird, Evolution, KDE Kontact, iCal … - just add the calendar as a remote calendar in your client). You can download your tasks as ICS files using the download button for each calendar." : "Jednom kada se omogući, u izborniku aplikacija Nextclouda pojavit će se novi izbornik Zadaci. Ondje možete dodavati i brisati zadatke, uređivati njihov naslov, opis, datume početka i roka te ih označavati kao važne. Zadatke je moguće dijeliti među korisnicima. Zadatke je moguće sinkronizirati putem CalDAV-a (svaki popis zadataka povezan je s Nextcloud kalendarom; kako biste ga sinkronizirali s lokalnim klijentom — Thunderbird, Evolution, KDE Kontact, iCal… — jednostavno dodajte kalendar kao udaljeni kalendar u svom klijentu). Zadatke možete preuzeti kao ICS datoteke pomoću gumba za preuzimanje za svaki kalendar.",
     "Hidden" : "Skriveno",
     "Visible" : "Vidljivo",
     "Automatic" : "Automatsko",

@@ -8,7 +8,6 @@
     "Completed" : "Completado",
     "Tasks" : "Tareas",
     "The Tasks app for Nextcloud" : "La aplicación Tareas para Nextcloud",
-    "Once enabled, a new Tasks menu will appear in your Nextcloud apps menu. From there you can add and delete tasks, edit their title, description, start and due dates and mark them as important. Tasks can be shared between users. Tasks can be synchronized using CalDav (each task list is linked to an Nextcloud calendar, to sync it to your local client: Thunderbird, Evolution, KDE Kontact, iCal … - just add the calendar as a remote calendar in your client). You can download your tasks as ICS files using the download button for each calendar." : "Una vez habilitada, aparecerá un nuevo menú de Tareas en el menú de aplicaciones de Nextcloud. Desde allí, podrás agregar y eliminar tareas, editar su título, descripción, fechas de inicio y vencimiento, y marcarlas como importantes. Las tareas se pueden compartir entre usuarios. Las tareas se pueden sincronizar mediante CalDav (cada lista de tareas está vinculada a un calendario de Nextcloud, para sincronizarlo con tu cliente local: Thunderbird, Evolution, KDE Kontact, iCal, etc. - simplemente agrega el calendario como un calendario remoto en tu cliente). Puedes descargar tus tareas como archivos ICS usando el botón de descarga para cada calendario.",
     "Hidden" : "Oculto",
     "Visible" : "Visible",
     "Automatic" : "Automático",

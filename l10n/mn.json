@@ -8,7 +8,6 @@
     "Completed" : "Гүйцэтгэгдсэн",
     "Tasks" : "Даалгавар",
     "The Tasks app for Nextcloud" : "Nextcloud-н Даалгаврууд апп",
-    "Once enabled, a new Tasks menu will appear in your Nextcloud apps menu. From there you can add and delete tasks, edit their title, description, start and due dates and mark them as important. Tasks can be shared between users. Tasks can be synchronized using CalDav (each task list is linked to an Nextcloud calendar, to sync it to your local client: Thunderbird, Evolution, KDE Kontact, iCal … - just add the calendar as a remote calendar in your client). You can download your tasks as ICS files using the download button for each calendar." : "Идэвхжүүлсний дараа таны Nextcloud аппын цэсэнд шинэ Даалгавар цэс гарч ирнэ. Тэндээс та даалгавар нэмж, устгаж, гарчиг, тайлбар, эхлэх болон дуусах огноог засварлаж, чухал гэж тэмдэглэж болно. Даалгавруудыг хэрэглэгчдийн хооронд хуваалцах боломжтой. Даалгавруудыг CalDav ашиглан синхрончлох боломжтой (даалгаврын жагсаалт тус бүр Nextcloud-ын календартай холбогдсон, локал клиент рүүгээ синхрончлохын тулд: Thunderbird, Evolution, KDE Kontact, iCal … - клиентдээ календарыг алсын календар болгон нэмэхэд л хангалттай). Календар тус бүрийн татах товчлуурыг ашиглан даалгавруудыг ICS файл хэлбэрээр татаж авч болно.",
     "Hidden" : "Далд",
     "Visible" : "Харагдах",
     "Automatic" : "Автомат",

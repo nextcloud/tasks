@@ -10,7 +10,6 @@ OC.L10N.register(
     "Completed" : "Kamilika",
     "Tasks" : "Majukumu",
     "The Tasks app for Nextcloud" : "Programu ya Majukumu ya Nextcloud",
-    "Once enabled, a new Tasks menu will appear in your Nextcloud apps menu. From there you can add and delete tasks, edit their title, description, start and due dates and mark them as important. Tasks can be shared between users. Tasks can be synchronized using CalDav (each task list is linked to an Nextcloud calendar, to sync it to your local client: Thunderbird, Evolution, KDE Kontact, iCal … - just add the calendar as a remote calendar in your client). You can download your tasks as ICS files using the download button for each calendar." : "Baada ya kuwezeshwa, mwongozo mpya wa Majukumu utaonekana kwenye mwongozo wa programu ya Nextcloud. Kuanzia hapo unaweza kuongeza na kufuta kazi, kuhariri mada, maelezo, tarehe za kuanza na zinazotarajiwa na uziwekee alama kuwa muhimu. Kazi zinaweza kugawanywa kati ya watumiaji. Majukumu yanaweza kusawazishwa kwa kutumia CalDav (kila orodha ya kazi imeunganishwa na kalenda ya Nextcloud, ili kusawazisha kwa mteja wako wa karibu: Thunderbird, Evolution, KDE Kontact, iCal ... - ongeza tu kalenda kama kalenda ya mbali kwa mteja wako). Unaweza kupakua kazi zako kama faili za ICS kwa kutumia kitufe cha kupakua kwa kila kalenda.",
     "Hidden" : "Iliyofichwa",
     "Visible" : "Inayoonekana",
     "Automatic" : "Automatiki",

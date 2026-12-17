@@ -8,7 +8,6 @@
     "Completed" : "Lõpetatud",
     "Tasks" : "Ülesanded",
     "The Tasks app for Nextcloud" : "Nextcloudi ülesannete rakendus",
-    "Once enabled, a new Tasks menu will appear in your Nextcloud apps menu. From there you can add and delete tasks, edit their title, description, start and due dates and mark them as important. Tasks can be shared between users. Tasks can be synchronized using CalDav (each task list is linked to an Nextcloud calendar, to sync it to your local client: Thunderbird, Evolution, KDE Kontact, iCal … - just add the calendar as a remote calendar in your client). You can download your tasks as ICS files using the download button for each calendar." : "Selle rakenduse kasutuselevõtmisel tekib Nextcloudi rakenduste menüüsse uus valik Ülesanded. Sealt saad lisada ja kustutada ülesandeid, muuta nende pealkirja, kirjeldust, algust ja tähtaega ning märkida olulisust. Nagu Nextcloudis tavaks, siis ülesandeid saad jagada teiste kasutajatega. Ülesandeid saad ka sünkroniseerida CalDAV-i protokolli abil (iga ülesannete loend on seotud Nextcloudi kalendriga ja see on sünkroniseeritav kohaliku kliendiga: Thunderbird, Evolution, KDE Kontact, iCal … - lihtsalt lisa ta oma rakendusse kaugkalendrina). Iga kalendri puhul saad kõik ülesanded vastavast nupust laadida alla ka ICS-failidena.",
     "Hidden" : "Peidetud",
     "Visible" : "Nähtav",
     "Automatic" : "Automaatne",

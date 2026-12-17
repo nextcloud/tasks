@@ -8,7 +8,6 @@
     "Completed" : "تاماملاندى",
     "Tasks" : "ۋەزىپەلەر",
     "The Tasks app for Nextcloud" : "Nextcloud نىڭ ۋەزىپە دېتالى",
-    "Once enabled, a new Tasks menu will appear in your Nextcloud apps menu. From there you can add and delete tasks, edit their title, description, start and due dates and mark them as important. Tasks can be shared between users. Tasks can be synchronized using CalDav (each task list is linked to an Nextcloud calendar, to sync it to your local client: Thunderbird, Evolution, KDE Kontact, iCal … - just add the calendar as a remote calendar in your client). You can download your tasks as ICS files using the download button for each calendar." : "قوزغىتىلغاندىن كېيىن ، Nextcloud ئەپ تىزىملىكىدە يېڭى ۋەزىپە تىزىملىكى كۆرۈنىدۇ. ئۇ يەردىن ۋەزىپىلەرنى قوشالايسىز ۋە ئۆچۈرەلەيسىز ، ئۇلارنىڭ ماۋزۇسى ، چۈشەندۈرۈشى ، باشلىنىش ۋاقتى ۋە ۋاقتى قاتارلىقلارنى تەھرىرلەپ ، ئۇلارنى مۇھىم دەپ بەلگە قويالايسىز. ۋەزىپىلەرنى ئىشلەتكۈچىلەر ئورتاقلىشالايدۇ. ۋەزىپە CalDav ئارقىلىق ماس قەدەمدە بولىدۇ (ھەر بىر ۋەزىپە تىزىملىكى Nextcloud كالېندارىغا ئۇلىنىدۇ ، ئۇنى يەرلىك خېرىدارىڭىزغا ماسقەدەملەيدۇ: Thunderbird, Evolution, KDE Kontact, iCal… - پەقەت كالېندارىڭىزنى خېرىدارىڭىزغا يىراقتىكى كالېندار قىلىپ قوشۇڭ). ھەر بىر كالېندارغا چۈشۈرۈش كۇنۇپكىسى ئارقىلىق ۋەزىپىڭىزنى ICS ھۆججىتى سۈپىتىدە چۈشۈرەلەيسىز.",
     "Hidden" : "يۇشۇرۇن",
     "Visible" : "كۆرگىلى بولىدۇ",
     "Automatic" : "ئاپتوماتىك",

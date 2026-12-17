@@ -10,7 +10,6 @@ OC.L10N.register(
     "Completed" : "Končano",
     "Tasks" : "Naloge",
     "The Tasks app for Nextcloud" : "Program Tasks za Nextcloud",
-    "Once enabled, a new Tasks menu will appear in your Nextcloud apps menu. From there you can add and delete tasks, edit their title, description, start and due dates and mark them as important. Tasks can be shared between users. Tasks can be synchronized using CalDav (each task list is linked to an Nextcloud calendar, to sync it to your local client: Thunderbird, Evolution, KDE Kontact, iCal … - just add the calendar as a remote calendar in your client). You can download your tasks as ICS files using the download button for each calendar." : "Ko je program omogočen, se v orodni vrstici Nextcloud pojavi nov meni Naloge. V programu je mogoče dodajati, urejati in brisati naslove, opise, datum začetka in konca naloge, mogoče jih je tudi označiti kot pomembne. Naloge je mogoče tudi dodeliti uporabnikom. Usklajevanje nalog poteka z uporabo CalDav (vsak seznam nalog je povezan s koledarjem, zato je mogoče usklajevanje tudi z namiznimi programi – v programu je treba nastaviti oddaljen koledar). Naloge je mogoče tudi prenesti na napravo kot datoteke ICS za vsak koledar.",
     "Hidden" : "Skrito",
     "Visible" : "Vidno",
     "Automatic" : "Samodejno",

@@ -10,7 +10,6 @@ OC.L10N.register(
     "Completed" : "مُكتمِل",
     "Tasks" : "المهام",
     "The Tasks app for Nextcloud" : "تطبيق المهام لنكست كلاود Tasks",
-    "Once enabled, a new Tasks menu will appear in your Nextcloud apps menu. From there you can add and delete tasks, edit their title, description, start and due dates and mark them as important. Tasks can be shared between users. Tasks can be synchronized using CalDav (each task list is linked to an Nextcloud calendar, to sync it to your local client: Thunderbird, Evolution, KDE Kontact, iCal … - just add the calendar as a remote calendar in your client). You can download your tasks as ICS files using the download button for each calendar." : "بمجرد تمكين تطبيق المهام، ستظهر قائمة مهام جديدة في قائمة تطبيقات نكست كلاود. من هناك يمكنك إضافة المهام وحذفها، وتحرير عناوينها ووصفها وتواريخ البدء والاستحقاق ووضع علامة علي المُهِمِّ منها. يمكن مشاركة المهام بين المستخدمين. كما يمكن مزامنة المهام باستخدام CalDav (كل قائمة مهام مرتبطة بتقويم نكست كلاود، لمزامنتها مع عميلك المحلي: Thunderbird ، Evolution ، KDE Kontact ، iCal ... - فقط أضف التقويم كتقويم بعيد في عميلك). يمكنك تنزيل مهامك كملفات ICS باستخدام زر التنزيل لكل تقويم.",
     "Hidden" : "مخفي",
     "Visible" : "مرئيّ",
     "Automatic" : "تلقائي",

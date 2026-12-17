@@ -10,7 +10,6 @@ OC.L10N.register(
     "Completed" : "Completóse",
     "Tasks" : "Xeres",
     "The Tasks app for Nextcloud" : "L'aplicación Xeres pa Nextcloud",
-    "Once enabled, a new Tasks menu will appear in your Nextcloud apps menu. From there you can add and delete tasks, edit their title, description, start and due dates and mark them as important. Tasks can be shared between users. Tasks can be synchronized using CalDav (each task list is linked to an Nextcloud calendar, to sync it to your local client: Thunderbird, Evolution, KDE Kontact, iCal … - just add the calendar as a remote calendar in your client). You can download your tasks as ICS files using the download button for each calendar." : "Namás que s'active, Xeres va apaecer nel menú d'aplicaciones de Nextcloud. Dende ehí pues amestar y desaniciar xeres, marcales como importantes, editar el so títulu, descripción, dates de comienzu y fin. Los usuarios puen compartir les xeres colos demás y sincronizales con CalDAV (cada llista de xeres enlláciase con un calendariu de Nextcloud. pa sincronizalu con un veceru: Thinderbird, Evolution, KDE Kontact, iCal… Namás amiesta'l calendariu como calendariu remotu nel veceru). Pues baxar les xeres en ficheros ICS col botón de descarga qu'hai en cada calendariu.",
     "Hidden" : "Anubrióse",
     "Visible" : "Visible",
     "Automatic" : "Automáticu",

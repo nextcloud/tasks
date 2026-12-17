@@ -8,7 +8,6 @@
     "Completed" : "Lokið",
     "Tasks" : "Verkefni",
     "The Tasks app for Nextcloud" : "Verkefnaforrit fyrir Nextcloud",
-    "Once enabled, a new Tasks menu will appear in your Nextcloud apps menu. From there you can add and delete tasks, edit their title, description, start and due dates and mark them as important. Tasks can be shared between users. Tasks can be synchronized using CalDav (each task list is linked to an Nextcloud calendar, to sync it to your local client: Thunderbird, Evolution, KDE Kontact, iCal … - just add the calendar as a remote calendar in your client). You can download your tasks as ICS files using the download button for each calendar." : "Þegar búið er að virkja þetta, mun ný Verkefni-valmynd birtast í Nextcloud-forritavalmyndinni þinni. Úr henni getur þú bætt við og eytt verkefnum, breytt titli þeirra, lýsingu, upphafs- og lokatíma, og merkt þau sem mikilvæg. Verkefnum er hægt að deila milli notenda. Verkefni geta verið samstillt í gegnum CalDav (hver verkefnalisti er tengdur Nextcloud-dagatali; til að samstilla það við forritið sem þú notar, t.d. Thunderbird, Evolution, KDE Kontact, iCal … þarftu bara að bæta dagatalinu við sem fjartengdu dagatali í forritinu). Þú getur líka náð í verkefnin þín sem ICS-skrár með því að nota niðurhalshnappinn fyrir hvert dagatal.",
     "Hidden" : "Falið",
     "Visible" : "Sýnilegt",
     "Automatic" : "Sjálfvirkt",
