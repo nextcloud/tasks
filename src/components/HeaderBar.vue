@@ -43,6 +43,7 @@ License along with this library. If not, see <http://www.gnu.org/licenses/>.
 				</template>
 			</NcTextField>
 		</div>
+		<SubtaskVisibilityToggles />
 		<FilterDropdown />
 		<SortorderDropdown />
 		<CreateMultipleTasksDialog v-if="showCreateMultipleTasksModal"
@@ -57,6 +58,7 @@ License along with this library. If not, see <http://www.gnu.org/licenses/>.
 <script>
 import FilterDropdown from './FilterDropdown.vue'
 import SortorderDropdown from './SortorderDropdown.vue'
+import SubtaskVisibilityToggles from './SubtaskVisibilityToggles.vue'
 import openNewTask from '../mixins/openNewTask.js'
 
 import { translate as t } from '@nextcloud/l10n'
@@ -76,6 +78,7 @@ export default {
 		NcTextField,
 		FilterDropdown,
 		SortorderDropdown,
+		SubtaskVisibilityToggles,
 		Plus,
 	},
 	mixins: [openNewTask],
@@ -211,6 +214,8 @@ $breakpoint-mobile: 1024px;
 	background-color: var(--color-background-dark);
 	z-index: 1000;
 	display: flex;
+	flex-wrap: nowrap;
+	align-items: center;
 	top: 0;
 
 	@media only screen and (max-width: $breakpoint-mobile) {
@@ -220,7 +225,8 @@ $breakpoint-mobile: 1024px;
 
 	&__input {
 		position: relative;
-		width: 100%;
+		flex: 1 1 auto;
+		min-width: 0;
 		margin-right: calc(2 * var(--default-grid-baseline));
 
 		.input-field {
