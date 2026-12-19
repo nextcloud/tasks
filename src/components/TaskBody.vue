@@ -73,7 +73,12 @@ License along with this library. If not, see <http://www.gnu.org/licenses/>.
 					<span :style="{'background-color': task.calendar.color}" class="calendar__indicator" />
 					<span class="calendar__name">{{ task.calendar.displayName }}</span>
 				</div>
-				<SortVariant v-if="hasHiddenSubtasks" :size="20" :title="t('tasks', 'Task has hidden subtasks')" />
+				<span v-if="hasHiddenSubtasks"
+					class="hidden-subtasks-indicator"
+					:title="t('tasks', 'Task has hidden subtasks')">
+					<FileTree :size="20" />
+					<span class="hidden-subtasks-indicator__count">{{ hiddenSubtasksCount }}</span>
+				</span>
 				<CalendarClock v-if="!overdue(task.startMoment) && task.start" :size="20" :title="startDateString(task)" />
 				<Repeat v-if="task.isRecurring" :size="20" :title="t('tasks', 'Task is recurring')" />
 				<Pin v-if="task.pinned" :size="20" :title="t('tasks', 'Task is pinned')" />
@@ -218,6 +223,7 @@ import Bell from 'vue-material-design-icons/BellOutline.vue'
 import ContentDuplicate from 'vue-material-design-icons/ContentDuplicate.vue'
 import Delete from 'vue-material-design-icons/TrashCanOutline.vue'
 import Eye from 'vue-material-design-icons/EyeOutline.vue'
+import FileTree from 'vue-material-design-icons/FileTree.vue'
 import Pin from 'vue-material-design-icons/PinOutline.vue'
 import Plus from 'vue-material-design-icons/Plus.vue'
 import TextBoxOutline from 'vue-material-design-icons/TextBoxOutline.vue'
@@ -252,6 +258,7 @@ export default {
 		ContentDuplicate,
 		Delete,
 		Eye,
+		FileTree,
 		Pin,
 		Plus,
 		TextBoxOutline,
@@ -286,6 +293,8 @@ export default {
 		...mapGetters({
 			searchQuery: 'searchQuery',
 			filter: 'filter',
+			showCompletedSubtasks: 'showCompletedSubtasks',
+			showAllSubtasks: 'showAllSubtasks',
 		}),
 
 		dueDateShort() {
@@ -399,8 +408,27 @@ export default {
 			})
 		},
 
+		/**
+		 * Returns the number of subtasks currently hidden for this task.
+		 *
+		 * @return {number} The number of hidden subtasks
+		 */
+		hiddenSubtasksCount() {
+			const subTasks = Object.values(this.task.subTasks)
+			if (subTasks.length === 0) {
+				return 0
+			}
+			if (!this.showSubtasks) {
+				return subTasks.length
+			}
+			if (this.task.hideCompletedSubtasks || !this.showCompletedSubtasks) {
+				return subTasks.filter(subTask => subTask.closed).length
+			}
+			return 0
+		},
+
 		hasHiddenSubtasks() {
-			return (this.hasCompletedSubtasks && this.task.hideCompletedSubtasks) || (this.filteredSubtasks.length && this.task.hideSubtasks)
+			return this.hiddenSubtasksCount > 0
 		},
 
 		/**
@@ -421,7 +449,7 @@ export default {
 		 */
 		filteredSubtasks() {
 			let subTasks = Object.values(this.task.subTasks)
-			if (this.task.hideCompletedSubtasks) {
+			if (this.task.hideCompletedSubtasks || !this.showCompletedSubtasks) {
 				subTasks = subTasks.filter(task => {
 					return !task.closed
 				})
@@ -467,7 +495,10 @@ export default {
 		 * @return {boolean} If we show the subtasks
 		 */
 		showSubtasks() {
-			if (!this.task.hideSubtasks || this.searchQuery || this.isTaskOpen() || this.isDescendantOpen()) {
+			if ((!this.task.hideSubtasks && this.showAllSubtasks)
+				|| this.searchQuery
+				|| this.isTaskOpen()
+				|| this.isDescendantOpen()) {
 				return true
 			} else {
 				return false
@@ -1048,6 +1079,25 @@ $breakpoint-mobile: 1024px;
 		@media only screen and (max-width: $breakpoint-mobile) {
 			margin-left: calc(0.5 * var(--default-clickable-area));
 		}
+	}
+}
+
+.hidden-subtasks-indicator {
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
+	margin-inline: 4px;
+	color: var(--color-text-lighter);
+	font-size: 11px;
+	line-height: 14px;
+	white-space: nowrap;
+
+	.material-design-icon {
+		opacity: .5;
+	}
+
+	&__count {
+		font-variant-numeric: tabular-nums;
 	}
 }
 </style>
