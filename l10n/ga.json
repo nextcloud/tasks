@@ -8,6 +8,7 @@
     "Completed" : "Críochnaithe",
     "Tasks" : "Tascanna",
     "The Tasks app for Nextcloud" : "An aip Tasks do Nextcloud",
+    "Once enabled, a new Tasks menu will appear in your Nextcloud apps menu. From there you can add and delete tasks, edit their title, description, start and due dates and mark them as important. Tasks can be shared between users. Tasks can be synchronized using CalDAV (each task list is linked to an Nextcloud calendar, to sync it to your local client: Thunderbird, Evolution, KDE Kontact, iCal … - just add the calendar as a remote calendar in your client). You can download your tasks as ICS files using the download button for each calendar." : "Nuair a bheidh sé cumasaithe, beidh roghchlár nua Tascanna le feiceáil i roghchlár d’aipeanna Nextcloud. As sin is féidir leat tascanna a chur leis agus a scriosadh, a dteideal, a dtuairisc, a ndátaí tosaigh agus dlite a chur in eagar agus iad a mharcáil mar thábhachtach. Is féidir tascanna a roinnt idir úsáideoirí. Is féidir tascanna a shioncronú ag baint úsáide as CalDAV (tá gach liosta tascanna nasctha le féilire Nextcloud, chun é a shioncronú le do chliant áitiúil: Thunderbird, Evolution, KDE Kontact, iCal… - níl le déanamh ach an féilire a chur leis mar fhéilire iargúlta i do chliant). Is féidir leat do thascanna a íoslódáil mar chomhaid ICS ag baint úsáide as an gcnaipe íoslódála do gach féilire.",
     "Hidden" : "I bhfolach",
     "Visible" : "Infheicthe",
     "Automatic" : "Uathoibríoch",
