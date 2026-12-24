@@ -14,6 +14,7 @@ OC.L10N.register(
     "Empty trash bin" : "Isprazni kantu",
     "Name" : "Ime",
     "Deleted" : "Obrisano",
+    "Restore" : "Vrati",
     "Delete permanently" : "Obriši zauvek",
     "Cancel" : "Cancel",
     "Notification" : "Obaveštenje",
