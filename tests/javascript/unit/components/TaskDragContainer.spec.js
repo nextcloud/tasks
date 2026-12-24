@@ -27,7 +27,7 @@ const vCalendarNames = [
 	'vcalendars/vcalendar-sortOrderByCreated2',
 ]
 
-const taskItems = vCalendarNames.map(vCalendar => new Task(loadICS(vCalendar), calendar))
+const createTaskItems = () => vCalendarNames.map(vCalendar => new Task(loadICS(vCalendar), calendar))
 
 describe('TaskDragContainer.vue', () => {
 	'use strict'
@@ -36,6 +36,7 @@ describe('TaskDragContainer.vue', () => {
 	beforeEach(() => {
 		// Override the "updateTask" method so we don't get warnings about unresolved promises.
 		tasks.actions.updateTask = vi.fn()
+		settings.actions.setSetting = vi.fn((context, payload) => context.commit('setSetting', payload))
 
 		store = createStore({
 			modules: {
@@ -54,7 +55,7 @@ describe('TaskDragContainer.vue', () => {
 				plugins: [store, router],
 			},
 			props: {
-				tasks: taskItems,
+				tasks: createTaskItems(),
 			},
 		})
 		// Set correct sort parameters
@@ -74,7 +75,7 @@ describe('TaskDragContainer.vue', () => {
 				plugins: [store, router],
 			},
 			props: {
-				tasks: taskItems,
+				tasks: createTaskItems(),
 			},
 		})
 		// Set correct sort parameters
@@ -133,5 +134,37 @@ describe('TaskDragContainer.vue', () => {
 		expect(sortOrder).toEqual([0, 1, 2, 3, 564345559])
 		names = wrapper.vm.sortedTasks.map(task => { return task.summary })
 		expect(names).toEqual(['Test 4', 'Test 3', 'Test 1', 'Test 2', 'Test 5'])
+	})
+
+	it.each([false, true])('Switches to manual sorting and persists the new order on the first reorder (descending: %s).', (sortDirection) => {
+		const wrapper = shallowMount(TaskDragContainer, {
+			global: {
+				plugins: [store, router],
+			},
+			props: {
+				tasks: createTaskItems(),
+			},
+		})
+		wrapper.vm.$store.commit('setSetting', { type: 'sortOrder', value: 'default' })
+		wrapper.vm.$store.commit('setSetting', { type: 'sortDirection', value: sortDirection })
+
+		const expectedTasks = [...wrapper.vm.sortedTasks]
+		expectedTasks.splice(1, 0, expectedTasks.splice(0, 1)[0])
+		const list = {}
+
+		wrapper.vm.onEnd({ to: list, from: list, newIndex: 1, oldIndex: 1 })
+		expect(wrapper.vm.$store.getters.sortOrder).toBe('default')
+
+		wrapper.vm.onEnd({ to: list, from: list, newIndex: 1, oldIndex: 0 })
+
+		expect(wrapper.vm.$store.getters.sortOrder).toBe('manual')
+		expect(wrapper.vm.sortedTasks).toEqual(expectedTasks)
+		expect(wrapper.vm.sortedTasks.map(task => task.sortOrder)).toEqual(
+			sortDirection ? [4, 3, 2, 1, 0] : [0, 1, 2, 3, 4],
+		)
+		expect(settings.actions.setSetting).toHaveBeenCalledWith(
+			expect.any(Object),
+			{ type: 'sortOrder', value: 'manual' },
+		)
 	})
 })
