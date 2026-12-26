@@ -38,6 +38,7 @@ OC.L10N.register(
     "Weekly" : "Weekliks",
     "Save" : "Stoor",
     "Close" : "Sluit",
+    "never" : "nooit",
     "after" : "na",
     "Repeat" : "Herhaal",
     "Start date" : "Begindatum",

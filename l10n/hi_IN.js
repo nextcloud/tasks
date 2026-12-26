@@ -7,6 +7,8 @@ OC.L10N.register(
     "Edit" : "संपादित करें",
     "Delete" : "Delete",
     "Name" : "नाम",
+    "Deleted" : "हटाया गया",
+    "Restore" : "पुनर्स्थापित करें",
     "Delete permanently" : "स्थायी रूप से हटाएँ",
     "Cancel" : "Cancel",
     "Notification" : "नोटिफ़िकेशन",
@@ -16,6 +18,7 @@ OC.L10N.register(
     "Weekly" : "साप्ताहिक",
     "Save" : "Save",
     "Close" : "Close",
+    "never" : "कभी नहीं",
     "Tags" : "टैग",
     "Details" : "विवरण",
     "in {months}" : "{months} में"
