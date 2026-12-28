@@ -15,6 +15,8 @@ OC.L10N.register(
     "Can edit" : "Can edit",
     "An empty name is not allowed." : "En eidelen Numm ass net erlaabt.",
     "Edit" : "Änneren",
+    "Copy private link" : "Copy private link",
+    "Copied" : "Copied",
     "Export" : "Exportéieren",
     "Delete" : "Läschen",
     "Unshare" : "Net méi deelen",

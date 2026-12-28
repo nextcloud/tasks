@@ -15,6 +15,8 @@ OC.L10N.register(
     "Can edit" : "Can edit",
     "An empty name is not allowed." : "একটি শুন্য নাম গ্রহণযোগ্য নয়।",
     "Edit" : "সম্পাদনা",
+    "Copy private link" : "Copy private link",
+    "Copied" : "Copied",
     "Export" : "রপ্তানি",
     "Delete" : "মুছে",
     "Unshare" : "ভাগাভাগি বাতিল ",

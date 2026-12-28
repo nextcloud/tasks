@@ -15,6 +15,8 @@ OC.L10N.register(
     "Can edit" : "Can edit",
     "An empty name is not allowed." : "Boş ada izin verilmir.",
     "Edit" : "Dəyişiklik et",
+    "Copy private link" : "Copy private link",
+    "Copied" : "Copied",
     "Export" : "Çıxarış",
     "Delete" : "Sil",
     "Unshare" : "Paylaşımı durdur",

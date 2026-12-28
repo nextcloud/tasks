@@ -18,6 +18,7 @@ OC.L10N.register(
     "An error occurred, unable to delete the calendar." : "Ur fazi a zo bet,  dibosupl lemel an deizataer.",
     "Edit" : "Cheñch",
     "Copy private link" : "Eilañ al liamm prevez",
+    "Copied" : "Copied",
     "Delete" : "Dilemel",
     "Unshare" : "Nag eskemm ken",
     "Empty trash bin" : "Pod-lastez goullo",

@@ -11,6 +11,7 @@ OC.L10N.register(
     "Hidden" : "Udrig",
     "Automatic" : "Awurman",
     "Edit" : "Ẓreg",
+    "Copy private link" : "Copy private link",
     "Copied" : "Yettwanɣel",
     "Export" : "Sifeḍ",
     "Delete" : "Kkes",

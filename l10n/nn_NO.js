@@ -11,6 +11,8 @@ OC.L10N.register(
     "Automatic" : "Automatisk",
     "Can edit" : "Can edit",
     "Edit" : "Endra",
+    "Copy private link" : "Copy private link",
+    "Copied" : "Copied",
     "Export" : "Eksporter",
     "Delete" : "Slett",
     "Unshare" : "Fjern deling",

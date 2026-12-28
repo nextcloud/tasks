@@ -15,6 +15,8 @@ OC.L10N.register(
     "Can edit" : "Can edit",
     "An empty name is not allowed." : "Un nomine vacue non es permittite.",
     "Edit" : "Modificar",
+    "Copy private link" : "Copy private link",
+    "Copied" : "Copied",
     "Export" : "Exportar",
     "Delete" : "Deler",
     "Unshare" : "Cessa de compartir",

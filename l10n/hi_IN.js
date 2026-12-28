@@ -5,6 +5,8 @@ OC.L10N.register(
     "All" : "सभी",
     "Can edit" : "संपादित कर सकते हैं",
     "Edit" : "संपादित करें",
+    "Copy private link" : "Copy private link",
+    "Copied" : "Copied",
     "Delete" : "Delete",
     "Name" : "नाम",
     "Deleted" : "हटाया गया",

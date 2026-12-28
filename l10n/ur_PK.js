@@ -7,6 +7,8 @@ OC.L10N.register(
     "Tasks" : "کام",
     "Can edit" : "Can edit",
     "Edit" : "تدوین کریں",
+    "Copy private link" : "Copy private link",
+    "Copied" : "Copied",
     "Delete" : "حذف کریں",
     "Unshare" : "شئیرنگ ختم کریں",
     "Name" : "اسم",

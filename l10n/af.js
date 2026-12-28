@@ -17,6 +17,7 @@ OC.L10N.register(
     "Can edit" : "Kan redigeer",
     "An empty name is not allowed." : "’n Leë naam word nie toegestaan nie.",
     "Edit" : "Wysig",
+    "Copy private link" : "Copy private link",
     "Copied" : "Gekopieer",
     "Export" : "Voer uit",
     "Delete" : "Skrap",

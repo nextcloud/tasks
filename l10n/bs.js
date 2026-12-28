@@ -11,6 +11,8 @@ OC.L10N.register(
     "Automatic" : "Automatski",
     "Can edit" : "Can edit",
     "Edit" : "Izmjeni",
+    "Copy private link" : "Copy private link",
+    "Copied" : "Copied",
     "Export" : "Izvezi",
     "Delete" : "Obriši",
     "Unshare" : "Prestani  dijeliti",

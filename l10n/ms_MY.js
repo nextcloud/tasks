@@ -6,6 +6,8 @@ OC.L10N.register(
     "All" : "Semua",
     "Can edit" : "Can edit",
     "Edit" : "Sunting",
+    "Copy private link" : "Copy private link",
+    "Copied" : "Copied",
     "Export" : "Eksport",
     "Delete" : "Padam",
     "Name" : "Nama",

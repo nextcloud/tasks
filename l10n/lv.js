@@ -26,6 +26,7 @@ OC.L10N.register(
     "An empty name is not allowed." : "Nosaukums ir obligāts.",
     "An error occurred, unable to delete the calendar." : "Atgadījās kļūda, nevar izdzēst kalendāru.",
     "Edit" : "Labot",
+    "Copy private link" : "Copy private link",
     "Copied" : "Nokopēts",
     "Export" : "Izgūt",
     "Delete" : "Izdzēst",

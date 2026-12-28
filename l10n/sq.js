@@ -16,6 +16,7 @@ OC.L10N.register(
     "Can edit" : "Can edit",
     "An empty name is not allowed." : "Nuk lejohet emër i zbrazët.",
     "Edit" : "Përpunoni",
+    "Copy private link" : "Copy private link",
     "Copied" : "Kopjuar",
     "Export" : "Eksport",
     "Delete" : "Fshije",

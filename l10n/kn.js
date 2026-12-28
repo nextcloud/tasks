@@ -5,6 +5,8 @@ OC.L10N.register(
     "All" : "﻿ಎಲ್ಲಾ",
     "Can edit" : "Can edit",
     "Edit" : "ಸಂಪಾದಿಸು",
+    "Copy private link" : "Copy private link",
+    "Copied" : "Copied",
     "Export" : "ರಫ್ತು",
     "Delete" : "﻿ಅಳಿಸಿ",
     "Unshare" : "ಹಂಚಿಕೆಯನ್ನು ಹಿಂತೆಗೆ",

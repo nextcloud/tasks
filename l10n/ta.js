@@ -8,6 +8,7 @@ OC.L10N.register(
     "Tasks" : "கடமைகள்",
     "Can edit" : "Can edit",
     "Edit" : "தொகுக்க",
+    "Copy private link" : "Copy private link",
     "Copied" : "நகலெடுக்கப்பட்டது",
     "Cannot copy" : "நகலெடுக்க முடியாது",
     "Export" : "ஏற்றுமதி",

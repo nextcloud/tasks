@@ -8,6 +8,8 @@ OC.L10N.register(
     "Share with users or groups" : "Կիսվել օգտատերերի կամ խմբերի հետ",
     "Can edit" : "Can edit",
     "Edit" : "Խմբագրել",
+    "Copy private link" : "Copy private link",
+    "Copied" : "Copied",
     "Export" : "Արտահանում",
     "Delete" : "Ջնջել",
     "Unshare" : "Չկիսվել",

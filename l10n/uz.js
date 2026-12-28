@@ -17,6 +17,8 @@ OC.L10N.register(
     "Calendar link could not be copied to clipboard." : "Taqvim havolasini vaqtinchalik xotiraga nusxalab bo‘lmadi.",
     "An error occurred, unable to delete the calendar." : "Xatolik yuz berdi, kalendarni oʻchirib boʻlmadi.",
     "Edit" : "Tahrirlash",
+    "Copy private link" : "Copy private link",
+    "Copied" : "Copied",
     "Export" : "Eksport",
     "Delete" : "O'chirish",
     "Unshare" : "Unshare",

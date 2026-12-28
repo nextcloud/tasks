@@ -9,6 +9,7 @@ OC.L10N.register(
     "Tasks" : "කාර්යයන්",
     "Edit" : "සංස්කරණය",
     "Copy private link" : "පුද්ගලික සබැඳිය පිටපත් කරන්න",
+    "Copied" : "Copied",
     "Delete" : "Delete",
     "Name" : "නම",
     "Restore" : "ප්‍රතිෂ්ථාපනය",

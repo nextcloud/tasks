@@ -16,6 +16,8 @@ OC.L10N.register(
     "Can edit" : "შეუძლია შეცვალოს",
     "An empty name is not allowed." : "ცარიელი სახელი არაა ნებადართული",
     "Edit" : "რედაქტირება",
+    "Copy private link" : "Copy private link",
+    "Copied" : "Copied",
     "Export" : "ექსპორტი",
     "Delete" : "წაშლა",
     "Unshare" : "გაზიარების შეწყვეტა",

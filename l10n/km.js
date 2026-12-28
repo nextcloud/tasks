@@ -8,6 +8,8 @@ OC.L10N.register(
     "Tasks" : "ភារកិច្ច",
     "Can edit" : "Can edit",
     "Edit" : "កែប្រែ",
+    "Copy private link" : "Copy private link",
+    "Copied" : "Copied",
     "Export" : "នាំចេញ",
     "Delete" : "លុប",
     "Unshare" : "លែង​ចែក​រំលែក",
