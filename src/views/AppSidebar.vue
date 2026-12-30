@@ -778,7 +778,8 @@ export default {
 				// If the taskUri is undefined, we cannot search
 				const taskUri = this.$route.params.taskId
 				if (!taskUri) return
-				const calendars = this.calendar ? [this.calendar] : this.calendars
+				// Without a calendar in the route, this.calendar is the default calendar, so we search all calendars
+				const calendars = this.$route.params.calendarId && this.calendar ? [this.calendar] : this.calendars
 				for (const calendar of calendars) {
 					this.loading = true
 					try {
