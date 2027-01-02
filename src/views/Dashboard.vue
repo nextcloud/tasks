@@ -35,9 +35,15 @@ License along with this library. If not, see <http://www.gnu.org/licenses/>.
 					:sub-text="formatSubtext(item)"
 					:target-url="getTasksAppUrl(item)">
 					<template #avatar>
-						<div class="calendar-dot"
-							:style="{'background-color': item.calendar.color}"
-							:title="item.calendar.displayName" />
+						<div class="task-indicators">
+							<div class="calendar-dot"
+								:style="{'background-color': item.calendar.color}"
+								:title="item.calendar.displayName" />
+							<Star v-if="item.priority > 0"
+								:size="16"
+								:class="priorityClass(item.priority)"
+								:title="priorityString(item.priority)" />
+						</div>
 					</template>
 					<template #actions>
 						<NcActionButton v-if="!item.calendar.readOnly && !(item.calendar.isSharedWithMe && item.class !== 'PUBLIC')"
@@ -71,6 +77,7 @@ License along with this library. If not, see <http://www.gnu.org/licenses/>.
 import TaskCreateDialog from '../components/TaskCreateDialog.vue'
 import client from '../services/cdav.js'
 import { sort, isTaskInList } from '../store/storeHelper.js'
+import { priorityClass, priorityString } from '../utils/priority.js'
 
 import { translate as t } from '@nextcloud/l10n'
 import { generateUrl } from '@nextcloud/router'
@@ -81,6 +88,7 @@ import NcDashboardWidgetItem from '@nextcloud/vue/components/NcDashboardWidgetIt
 
 import Check from 'vue-material-design-icons/Check.vue'
 import Plus from 'vue-material-design-icons/Plus.vue'
+import Star from 'vue-material-design-icons/Star.vue'
 
 import { mapGetters, mapActions } from 'vuex'
 
@@ -94,6 +102,7 @@ export default {
 		NcDashboardWidgetItem,
 		TaskCreateDialog,
 		Plus,
+		Star,
 	},
 	data() {
 		return {
@@ -124,6 +133,8 @@ export default {
 	},
 	methods: {
 		t,
+		priorityClass,
+		priorityString,
 
 		...mapActions([
 			'toggleCompleted',
@@ -219,11 +230,34 @@ export default {
 </script>
 
 <style lang="scss">
+$red_overdue: #b3312d; // high importance
+$yellow: #fd0; // medium importance
+$blue_due: #4271a6; // low importance
+
 #tasks_panel {
+	.task-indicators {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		width: 1rem;
+		gap: 4px;
+
+		.priority--high {
+			color: $red_overdue;
+		}
+
+		.priority--medium {
+			color: $yellow;
+		}
+
+		.priority--low {
+			color: $blue_due;
+		}
+	}
+
 	.calendar-dot {
 		height: 1rem;
 		width: 1rem;
-		margin-top: .2rem;
 		border-radius: 50%;
 		min-width: 1rem;
 		min-height: 1rem;

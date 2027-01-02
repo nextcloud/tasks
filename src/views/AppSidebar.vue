@@ -303,6 +303,7 @@ import TaskCheckbox from '../components/TaskCheckbox.vue'
 import { mapICALAlarmsToAlarmObjects } from '../models/alarm.js'
 import Task from '../models/task.js'
 import { startDateString, dueDateString } from '../utils/dateStrings.js'
+import { priorityClass, priorityString } from '../utils/priority.js'
 
 import { subscribe, unsubscribe } from '@nextcloud/event-bus'
 import { translate as t, translatePlural as n } from '@nextcloud/l10n'
@@ -676,28 +677,10 @@ export default {
 			return null
 		},
 		priorityString() {
-			if (+this.task.priority > 5) {
-				return t('tasks', 'Priority {priority}: low', { priority: this.task.priority })
-			}
-			if (+this.task.priority === 5) {
-				return t('tasks', 'Priority {priority}: medium', { priority: this.task.priority })
-			}
-			if (+this.task.priority > 0) {
-				return t('tasks', 'Priority {priority}: high', { priority: this.task.priority })
-			}
-			return t('tasks', 'No priority assigned')
+			return priorityString(this.task.priority)
 		},
 		priorityClass() {
-			if (+this.task.priority > 5) {
-				return 'priority--low'
-			}
-			if (+this.task.priority === 5) {
-				return 'priority--medium'
-			}
-			if (+this.task.priority > 0) {
-				return 'priority--high'
-			}
-			return null
+			return priorityClass(this.task.priority)
 		},
 		completeString() {
 			return t('tasks', '{percent} % completed', { percent: this.task.complete })
