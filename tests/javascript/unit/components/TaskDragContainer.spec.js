@@ -27,7 +27,7 @@ const vCalendarNames = [
 	'vcalendars/vcalendar-sortOrderByCreated2',
 ]
 
-const createTaskItems = () => vCalendarNames.map(vCalendar => new Task(loadICS(vCalendar), calendar))
+const createTaskItems = () => vCalendarNames.map((vCalendar) => new Task(loadICS(vCalendar), calendar))
 
 describe('TaskDragContainer.vue', () => {
 	'use strict'
@@ -159,9 +159,7 @@ describe('TaskDragContainer.vue', () => {
 
 		expect(wrapper.vm.$store.getters.sortOrder).toBe('manual')
 		expect(wrapper.vm.sortedTasks).toEqual(expectedTasks)
-		expect(wrapper.vm.sortedTasks.map(task => task.sortOrder)).toEqual(
-			sortDirection ? [4, 3, 2, 1, 0] : [0, 1, 2, 3, 4],
-		)
+		expect(wrapper.vm.sortedTasks.map((task) => task.sortOrder)).toEqual(sortDirection ? [4, 3, 2, 1, 0] : [0, 1, 2, 3, 4])
 		expect(settings.actions.setSetting).toHaveBeenCalledWith(
 			expect.any(Object),
 			{ type: 'sortOrder', value: 'manual' },
