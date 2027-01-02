@@ -36,7 +36,7 @@ class AppTest extends TestCase {
 	}
 
 	public function testAppInstalled() {
-		$appManager = $this->container->query('OCP\App\IAppManager');
+		$appManager = $this->container->get(\OCP\App\IAppManager::class);
 		$this->assertTrue($appManager->isInstalled('tasks'));
 	}
 }
