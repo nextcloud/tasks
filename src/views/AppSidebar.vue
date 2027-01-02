@@ -194,12 +194,12 @@ License along with this library. If not, see <http://www.gnu.org/licenses/>.
 					</template>
 				</DateTimePickerItem>
 				<MultiselectItem v-show="!readOnly || priority"
-					:value="priorityOptions.find( _ => _.value === priority )"
+					:value="priorityOptions.find(_ => _.value === priority)"
 					:options="priorityOptions"
 					:disabled="readOnly"
 					:placeholder="t('tasks', 'Select a priority')"
 					icon="IconStar"
-					@change-value="changePriority" />
+					@changeValue="changePriority" />
 				<SliderItem v-show="!readOnly || task.complete"
 					:value="task.complete"
 					:property-string="completeString"
@@ -714,6 +714,7 @@ export default {
 			}
 			return priorityOptions
 		},
+
 		completeString() {
 			return t('tasks', '{percent} % completed', { percent: this.task.complete })
 		},
