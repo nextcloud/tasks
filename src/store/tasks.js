@@ -36,6 +36,7 @@ import moment from '@nextcloud/moment'
 
 import ICAL from 'ical.js'
 import { randomUUID } from '../utils/crypto.js'
+import logger from '../utils/logger.js'
 
 /**
  * Clone an ICAL.Time without triggering timezone lookups.
@@ -922,7 +923,7 @@ const actions = {
 
 				return task
 			} catch (error) {
-				console.error(error)
+				logger.error('Could not create the task on the server', { error })
 				// Roll back the optimistic creation.
 				context.commit('deleteTaskFromParent', { task, parent })
 				context.commit('deleteTaskFromCalendar', task)
@@ -2073,7 +2074,7 @@ const actions = {
 				await task.dav.move(calendar.dav)
 				task.syncStatus = new SyncStatus('success', t('tasks', 'Task successfully moved to new calendar.'))
 			} catch (error) {
-				console.error(error)
+				logger.error('Could not move the task to the other calendar', { error })
 				// Roll back the optimistic move
 				context.commit('deleteTask', task)
 				context.commit('deleteTaskFromCalendar', task)

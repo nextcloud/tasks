@@ -902,10 +902,10 @@
       "count": 2
     },
     "no-console": {
-      "count": 12
+      "count": 11
     },
     "no-unused-vars": {
-      "count": 10
+      "count": 9
     },
     "perfectionist/sort-imports": {
       "count": 3
