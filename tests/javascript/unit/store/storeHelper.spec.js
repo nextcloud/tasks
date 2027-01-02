@@ -31,6 +31,25 @@ describe('storeHelper - sort', () => {
 		expect(receivedTasks).toEqual(expectedTasks)
 	})
 
+	it('Tests that the default sort uses the created date before the summary', () => {
+		const createTask = (summary, created, due = '') => new Task(`BEGIN:VCALENDAR
+VERSION:2.0
+BEGIN:VTODO
+UID:${summary}
+CREATED:${created}
+SUMMARY:${summary}${due && '\nDUE:' + due}
+END:VTODO
+END:VCALENDAR`)
+		const newest = createTask('A', '20190103T120000Z')
+		const oldest = createTask('C', '20190101T120000Z')
+		const sameDateA = createTask('B1', '20190102T120000Z')
+		const sameDateB = createTask('B2', '20190102T120000Z')
+		const due = createTask('D', '20190104T120000Z', '20190201T120000Z')
+
+		const receivedTasks = sort([newest, sameDateB, oldest, due, sameDateA], 'default', 0)
+		expect(receivedTasks.map((task) => task.summary)).toEqual(['D', 'C', 'B1', 'B2', 'A'])
+	})
+
 	it('Tests descending sort by tags', () => {
 		const clonedTasks = tasks.slice(0)
 

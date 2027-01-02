@@ -273,7 +273,7 @@ function sort(tasks, sortOrder, sortDirection) {
 		break
 	}
 	default:
-		comparators = [sortByPinned, sortByCompleted, sortByDue, sortByPriority, sortByStart, sortAlphabetically]
+		comparators = [sortByPinned, sortByCompleted, sortByDue, sortByPriority, sortByStart, sortByCreated, sortAlphabetically]
 	}
 	const sortedTasks = tasks.sort((taskA, taskB) => {
 		let compIndex = 0
