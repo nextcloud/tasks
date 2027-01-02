@@ -150,7 +150,8 @@ License along with this library. If not, see <http://www.gnu.org/licenses/>.
 					<NcActionButton :disabled="readOnly"
 						@click="toggleStarred(task)">
 						<template #icon>
-							<Star :size="20" />
+							<Star v-if="task.priority > 0" :size="20" />
+							<StarOutline v-else :size="20" />
 						</template>
 						{{ t('tasks', 'Toggle starred') }}
 					</NcActionButton>
@@ -224,7 +225,8 @@ import TextBoxOutline from 'vue-material-design-icons/TextBoxOutline.vue'
 import SortVariant from 'vue-material-design-icons/SortVariant.vue'
 import CalendarClock from 'vue-material-design-icons/CalendarClock.vue'
 import Repeat from 'vue-material-design-icons/Repeat.vue'
-import Star from 'vue-material-design-icons/StarOutline.vue'
+import Star from 'vue-material-design-icons/Star.vue'
+import StarOutline from 'vue-material-design-icons/StarOutline.vue'
 import Undo from 'vue-material-design-icons/Undo.vue'
 
 import { vOnClickOutside as ClickOutside } from '@vueuse/components'
@@ -259,6 +261,7 @@ export default {
 		CalendarClock,
 		Repeat,
 		Star,
+		StarOutline,
 		Undo,
 	},
 	mixins: [openNewTask],
