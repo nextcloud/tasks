@@ -45,7 +45,7 @@ License along with this library. If not, see <http://www.gnu.org/licenses/>.
 					type="range"
 					:min="minValue"
 					:max="maxValue"
-					step="1">
+					:step="step">
 			</div>
 		</div>
 		<div class="item__actions">
@@ -92,6 +92,16 @@ export default {
 			type: Number,
 			default: 10,
 		},
+
+		/**
+		 * The step size of the slider. Values in between can still be
+		 * entered in the number input.
+		 */
+		step: {
+			type: Number,
+			default: 1,
+		},
+
 		color: {
 			type: String,
 			default: null,
