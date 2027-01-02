@@ -490,7 +490,7 @@ export default {
 
 	watch: {
 		// Opening the task again shows its subtasks again
-		'$route.params.taskId'() {
+		'$route.params.taskId': function() {
 			this.subtasksFoldedWhileOpen = false
 		},
 	},

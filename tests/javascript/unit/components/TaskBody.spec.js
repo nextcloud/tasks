@@ -1,24 +1,20 @@
+import { flushPromises, shallowMount } from '@vue/test-utils'
+import { beforeEach, describe, expect, it } from 'vitest'
+import { createRouter, createWebHistory } from 'vue-router'
 /**
  * SPDX-FileCopyrightText: 2026 Nextcloud GmbH and Nextcloud contributors
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 import TaskBody from '../../../../src/components/TaskBody.vue'
 import { routes } from '../../../../src/router.js'
-
-import { createRouter, createWebHistory } from 'vue-router'
-
 import { store } from '../setupStore.js'
-
-import { shallowMount, flushPromises } from '@vue/test-utils'
-
-import { beforeEach, describe, expect, it } from 'vitest'
 
 const router = createRouter({
 	history: createWebHistory(),
 	routes,
 })
 
-const openTask = async (taskId) => {
+async function openTask(taskId) {
 	await router.push({ name: 'calendarsTask', params: { calendarId: 'calendar-2', taskId } })
 	await flushPromises()
 }
