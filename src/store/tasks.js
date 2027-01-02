@@ -21,21 +21,20 @@
  */
 'use strict'
 
-import { Calendar } from './calendars.js'
-import { findVTODObyUid } from './cdav-requests.js'
-import { isParentInList, momentToICALTime, parseString } from './storeHelper.js'
-import { getDefaultRecurrenceRuleObject } from '../models/recurrenceRule.js'
-import SyncStatus from '../models/syncStatus.js'
-import Task from '../models/task.js'
-
 import { DateTimeValue, RecurValue } from '@nextcloud/calendar-js'
 import { showError } from '@nextcloud/dialogs'
 import { emit } from '@nextcloud/event-bus'
 import { translate as t } from '@nextcloud/l10n'
 import moment from '@nextcloud/moment'
-
 import ICAL from 'ical.js'
+import { markRaw } from 'vue'
+import { getDefaultRecurrenceRuleObject } from '../models/recurrenceRule.js'
+import SyncStatus from '../models/syncStatus.js'
+import Task from '../models/task.js'
 import { randomUUID } from '../utils/crypto.js'
+import { Calendar } from './calendars.js'
+import { findVTODObyUid } from './cdav-requests.js'
+import { isParentInList, momentToICALTime, parseString } from './storeHelper.js'
 
 /**
  * Clone an ICAL.Time without triggering timezone lookups.
@@ -1716,7 +1715,7 @@ const actions = {
 
 		// Update the task model
 		task._recurrenceRule = {
-			recurrenceRuleValue: recurrenceValue,
+			recurrenceRuleValue: markRaw(recurrenceValue),
 			frequency: recurrenceRule.frequency,
 			interval: recurrenceRule.interval || 1,
 			count: recurrenceRule.count || null,
@@ -1965,8 +1964,11 @@ const actions = {
 				// Save the updated master task
 				await context.dispatch('updateTask', freshTask)
 			} else {
-				// No more occurrences - keep task completed
-				// The exception will show as completed, master can be left as-is
+				// No more occurrences - complete the master task
+				freshTask.setComplete(100)
+				freshTask.setCompleted(true)
+				freshTask.setStatus('COMPLETED')
+				await context.dispatch('updateTask', freshTask)
 			}
 		} catch (error) {
 			console.error('Error handling recurring task completion:', error)

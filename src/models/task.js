@@ -24,10 +24,10 @@
  *
  */
 
-import moment from '@nextcloud/moment'
-
-import ICAL from 'ical.js'
 import { RecurValue } from '@nextcloud/calendar-js'
+import moment from '@nextcloud/moment'
+import ICAL from 'ical.js'
+import { markRaw } from 'vue'
 import { randomUUID } from '../utils/crypto.js'
 import {
 	getDefaultRecurrenceRuleObject,
@@ -163,7 +163,7 @@ export default class Task {
 				try {
 					// Get the ICAL.Recur value and convert directly to RecurValue
 					const icalRecur = firstRecurrenceRule.getFirstValue()
-					const recurValue = RecurValue.fromICALJs(icalRecur)
+					const recurValue = markRaw(RecurValue.fromICALJs(icalRecur))
 
 					// Get reference date for the mapping function
 					const referenceDate = this._due || this._start
