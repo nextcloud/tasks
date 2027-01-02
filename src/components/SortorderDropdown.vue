@@ -37,7 +37,8 @@ License along with this library. If not, see <http://www.gnu.org/licenses/>.
 			:key="order.id"
 			:title="order.hint"
 			class="reactive"
-			:class="{selected: sortOrder === order.id}"
+			type="radio"
+			:modelValue="sortOrder === order.id"
 			:close-after-click="true"
 			@click="setSortOrder(order.id)">
 			<template #icon>
@@ -203,11 +204,14 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-// indicate which sort order is selected
-li.action.selected :deep(.action-button) {
-		opacity: 1;
-		// allow to absolute position the sort direction icon
-		position: relative;
+li.action :deep(.action-button) {
+	// allow to absolute position the sort direction icon
+	position: relative;
+
+	// highlight the active sort order
+	&.action-button--active {
+		background-color: var(--color-primary-element-light);
+	}
 }
 // overlay the sort direction icon with the sort order icon
 .material-design-icon {
