@@ -244,7 +244,7 @@ License along with this library. If not, see <http://www.gnu.org/licenses/>.
 				</TextItem>
 				<TagsItem v-show="!readOnly || task.tags.length > 0"
 					:options="tags"
-					:tags="task.tags"
+					:tags="sortedTags"
 					:disabled="readOnly"
 					:placeholder="t('tasks', 'Select tags')"
 					icon="TagMultiple"
@@ -302,6 +302,7 @@ import NotesItem from '../components/AppSidebar/NotesItem.vue'
 import TaskCheckbox from '../components/TaskCheckbox.vue'
 import { mapICALAlarmsToAlarmObjects } from '../models/alarm.js'
 import Task from '../models/task.js'
+import { sortTags } from '../store/storeHelper.js'
 import { startDateString, dueDateString } from '../utils/dateStrings.js'
 
 import { subscribe, unsubscribe } from '@nextcloud/event-bus'
@@ -426,6 +427,10 @@ export default {
 		}
 	},
 	computed: {
+		sortedTags() {
+			return sortTags(this.task.tags)
+		},
+
 		calendar() {
 			return this.getCalendarByRoute(this.$route)
 		},
