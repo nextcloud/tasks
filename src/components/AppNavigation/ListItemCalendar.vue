@@ -25,6 +25,7 @@ License along with this library. If not, see <http://www.gnu.org/licenses/>.
 		:calendar-id="calendar.id"
 		:to="{ name: 'calendars', params: { calendarId: calendar.id } }"
 		:name="calendar.displayName"
+		:title="listTitle"
 		:class="{'list--edit': editing, 'list--deleted': !!deleteTimeout}"
 		class="list reactive"
 		@drop="dropTask"
@@ -126,6 +127,7 @@ License along with this library. If not, see <http://www.gnu.org/licenses/>.
 <script>
 import Colorpicker from './Colorpicker.vue'
 import ShareCalendar from './CalendarShare.vue'
+import { deckReadOnlyHint } from '../../utils/deck.js'
 
 import { showSuccess, showError } from '@nextcloud/dialogs'
 import { translate as t, translatePlural as n } from '@nextcloud/l10n'
@@ -198,6 +200,11 @@ export default {
 		}
 	},
 	computed: {
+		listTitle() {
+			const hint = deckReadOnlyHint(this.calendar)
+			return hint ? `${this.calendar.displayName}\n${hint}` : this.calendar.displayName
+		},
+
 		...mapGetters({
 			getCalendarCount: 'getCalendarCount',
 			isCalendarNameUsed: 'isCalendarNameUsed',
