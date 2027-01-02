@@ -53,7 +53,7 @@ License along with this library. If not, see <http://www.gnu.org/licenses/>.
 					<span v-linkify="{text: task.summary, linkify: true}" />
 				</div>
 				<div v-if="task.tags.length > 0" class="tags-list">
-					<span v-for="(tag, index) in task.tags"
+					<span v-for="(tag, index) in sortedTags"
 						:key="index"
 						class="tag no-nav"
 						@click="addTagToFilter(tag)">
@@ -197,7 +197,7 @@ License along with this library. If not, see <http://www.gnu.org/licenses/>.
 </template>
 
 <script>
-import { overdue, sort, searchSubTasks, isTaskInList } from '../store/storeHelper.js'
+import { overdue, sort, sortTags, searchSubTasks, isTaskInList } from '../store/storeHelper.js'
 import TaskCheckbox from './TaskCheckbox.vue'
 import TaskStatusDisplay from './TaskStatusDisplay.vue'
 import TaskDragContainer from './TaskDragContainer.vue'
@@ -287,6 +287,10 @@ export default {
 			searchQuery: 'searchQuery',
 			filter: 'filter',
 		}),
+
+		sortedTags() {
+			return sortTags(this.task.tags)
+		},
 
 		dueDateShort() {
 			if (!this.task.completed) {

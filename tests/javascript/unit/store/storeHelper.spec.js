@@ -1,4 +1,4 @@
-import { sort, parseString } from '../../../../src/store/storeHelper.js'
+import { sort, sortTags, parseString } from '../../../../src/store/storeHelper.js'
 import Task from '../../../../src/models/task.js'
 
 import { loadICS } from '../../../assets/loadAsset.js'
@@ -49,6 +49,32 @@ describe('storeHelper - sort', () => {
 		expect(receivedTasks[3].tags[0]).toBe('B')
 		expect(receivedTasks[3].tags[1]).toBe('C')
 		expect(receivedTasks[3].tags).toHaveLength(2)
+	})
+})
+
+describe('storeHelper - sortTags', () => {
+	'use strict'
+
+	it('sorts tags alphabetically, ignoring the case', () => {
+		expect(sortTags(['work', 'Home', 'errands', 'Zoo', 'äpfel'])).toEqual(['äpfel', 'errands', 'Home', 'work', 'Zoo'])
+	})
+
+	it('does not change the original array', () => {
+		const tags = ['b', 'a']
+		expect(sortTags(tags)).toEqual(['a', 'b'])
+		expect(tags).toEqual(['b', 'a'])
+	})
+
+	it('sorting tasks by tags keeps the stored order of the tags', () => {
+		const clonedTasks = tasks.slice(0, 2)
+		clonedTasks[0].tags = ['C', 'B']
+		clonedTasks[1].tags = ['D', 'A']
+
+		const receivedTasks = sort(clonedTasks.slice(), 'tags', 0)
+
+		expect(receivedTasks).toEqual([clonedTasks[1], clonedTasks[0]])
+		expect(clonedTasks[0].tags).toEqual(['C', 'B'])
+		expect(clonedTasks[1].tags).toEqual(['D', 'A'])
 	})
 })
 

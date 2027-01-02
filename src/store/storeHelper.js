@@ -427,8 +427,8 @@ function sortByDate(taskA, taskB, date) {
  * @return {number}
  */
 function sortByTags(taskA, taskB) {
-	const tagsA = taskA.tags.sort()
-	const tagsB = taskB.tags.sort()
+	const tagsA = sortTags(taskA.tags)
+	const tagsB = sortTags(taskB.tags)
 
 	// Compare each tag in order
 	for (let i = 0; i < Math.min(tagsA.length, tagsB.length); i++) {
@@ -440,6 +440,17 @@ function sortByTags(taskA, taskB) {
 
 	// If all compared tags are equal, shorter tag list comes first
 	return tagsA.length - tagsB.length
+}
+
+/**
+ * Returns the given tags in alphabetical order without changing the original array,
+ * so that the order in which the tags are stored on the server is not touched.
+ *
+ * @param {string[]} tags The tags to sort
+ * @return {string[]} The sorted tags
+ */
+function sortTags(tags) {
+	return [...tags].sort((tagA, tagB) => tagA.toLowerCase().localeCompare(tagB.toLowerCase()) || tagA.localeCompare(tagB))
 }
 
 /**
@@ -524,5 +535,6 @@ export {
 	sort,
 	momentToICALTime,
 	searchSubTasks,
+	sortTags,
 	parseString,
 }
