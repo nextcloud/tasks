@@ -422,7 +422,7 @@ export default {
 				return subTasks.length
 			}
 			if (this.task.hideCompletedSubtasks || !this.showCompletedSubtasks) {
-				return subTasks.filter(subTask => subTask.closed).length
+				return subTasks.filter((subTask) => subTask.closed).length
 			}
 			return 0
 		},

@@ -1,14 +1,13 @@
+import { shallowMount } from '@vue/test-utils'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { nextTick, reactive } from 'vue'
+import FileTree from 'vue-material-design-icons/FileTree.vue'
 import TaskBody from '../../../../src/components/TaskBody.vue'
 import Task from '../../../../src/models/task.js'
 import { loadICS } from '../../../assets/loadAsset.js'
 import { store } from '../setupStore.js'
 
-import FileTree from 'vue-material-design-icons/FileTree.vue'
-import { shallowMount } from '@vue/test-utils'
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { nextTick, reactive } from 'vue'
-
-const createTaskWithSubtasks = () => {
+function createTaskWithSubtasks() {
 	const calendar = store.getters.getCalendarById('calendar-1')
 	const task = new Task(loadICS('vcalendars/calendar1/vcalendar-vtodo1'), calendar)
 	task.subTasks = {
@@ -18,22 +17,24 @@ const createTaskWithSubtasks = () => {
 	return task
 }
 
-const mountTaskBody = (task, $route = { params: { collectionId: 'all' } }) => shallowMount(TaskBody, {
-	props: { task },
-	global: {
-		plugins: [store],
-		mocks: { $route },
-		stubs: {
-			TaskDragContainer: true,
-			CreateMultipleTasksDialog: true,
-			TaskCheckbox: true,
-			TaskStatusDisplay: true,
-			NcActions: true,
-			NcProgressBar: true,
-			NcTextField: true,
+function mountTaskBody(task, $route = { params: { collectionId: 'all' } }) {
+	return shallowMount(TaskBody, {
+		props: { task },
+		global: {
+			plugins: [store],
+			mocks: { $route },
+			stubs: {
+				TaskDragContainer: true,
+				CreateMultipleTasksDialog: true,
+				TaskCheckbox: true,
+				TaskStatusDisplay: true,
+				NcActions: true,
+				NcProgressBar: true,
+				NcTextField: true,
+			},
 		},
-	},
-})
+	})
+}
 
 describe('TaskBody.vue - global subtask visibility', () => {
 	'use strict'
@@ -59,14 +60,14 @@ describe('TaskBody.vue - global subtask visibility', () => {
 	it('hides completed subtasks and all subtasks according to the toggles', async () => {
 		const wrapper = mountTaskBody(createTaskWithSubtasks())
 
-		expect(wrapper.vm.filteredSubtasksShown.map(subTask => subTask.key)).toEqual(['open', 'done'])
+		expect(wrapper.vm.filteredSubtasksShown.map((subTask) => subTask.key)).toEqual(['open', 'done'])
 		expect(wrapper.vm.hasHiddenSubtasks).toBe(false)
 		expect(wrapper.vm.hiddenSubtasksCount).toBe(0)
 		expect(wrapper.find('.hidden-subtasks-indicator').exists()).toBe(false)
 
 		store.commit('toggleShowCompletedSubtasks')
 		await nextTick()
-		expect(wrapper.vm.filteredSubtasksShown.map(subTask => subTask.key)).toEqual(['open'])
+		expect(wrapper.vm.filteredSubtasksShown.map((subTask) => subTask.key)).toEqual(['open'])
 		expect(wrapper.vm.hasHiddenSubtasks).toBe(true)
 		expect(wrapper.vm.hiddenSubtasksCount).toBe(1)
 		expect(wrapper.find('.hidden-subtasks-indicator').exists()).toBe(true)
@@ -87,7 +88,7 @@ describe('TaskBody.vue - global subtask visibility', () => {
 
 		store.commit('toggleShowAllSubtasks')
 		await nextTick()
-		expect(wrapper.vm.filteredSubtasksShown.map(subTask => subTask.key)).toEqual(['open', 'done'])
+		expect(wrapper.vm.filteredSubtasksShown.map((subTask) => subTask.key)).toEqual(['open', 'done'])
 		expect(wrapper.vm.hasHiddenSubtasks).toBe(false)
 		expect(wrapper.vm.hiddenSubtasksCount).toBe(0)
 	})
@@ -104,7 +105,7 @@ describe('TaskBody.vue - global subtask visibility', () => {
 
 		route.params.taskId = task.uri
 		await nextTick()
-		expect(wrapper.vm.filteredSubtasksShown.map(subTask => subTask.key)).toEqual(['open', 'done'])
+		expect(wrapper.vm.filteredSubtasksShown.map((subTask) => subTask.key)).toEqual(['open', 'done'])
 		expect(wrapper.vm.hiddenSubtasksCount).toBe(0)
 
 		route.params.taskId = 'another-task.ics'
@@ -118,7 +119,7 @@ describe('TaskBody.vue - global subtask visibility', () => {
 		task.hideCompletedSubtasks = true
 		const wrapper = mountTaskBody(task)
 
-		expect(wrapper.vm.filteredSubtasks.map(subTask => subTask.key)).toEqual(['open'])
+		expect(wrapper.vm.filteredSubtasks.map((subTask) => subTask.key)).toEqual(['open'])
 		expect(wrapper.vm.hasHiddenSubtasks).toBe(true)
 		expect(wrapper.vm.hiddenSubtasksCount).toBe(1)
 	})

@@ -50,14 +50,12 @@ License along with this library. If not, see <http://www.gnu.org/licenses/>.
 
 <script>
 import { translate as t } from '@nextcloud/l10n'
+import { mapGetters, mapMutations } from 'vuex'
 import NcButton from '@nextcloud/vue/components/NcButton'
-
 import EyeCheckOutline from 'vue-material-design-icons/EyeCheckOutline.vue'
 import EyeOffOutline from 'vue-material-design-icons/EyeOffOutline.vue'
 import FileTree from 'vue-material-design-icons/FileTree.vue'
 import FileTreeOutline from 'vue-material-design-icons/FileTreeOutline.vue'
-
-import { mapGetters, mapMutations } from 'vuex'
 
 export default {
 	name: 'SubtaskVisibilityToggles',
@@ -68,6 +66,7 @@ export default {
 		FileTree,
 		FileTreeOutline,
 	},
+
 	computed: {
 		...mapGetters({
 			showCompletedSubtasks: 'showCompletedSubtasks',
@@ -86,6 +85,7 @@ export default {
 				: t('tasks', 'Show subtasks')
 		},
 	},
+
 	methods: {
 		...mapMutations([
 			'toggleShowCompletedSubtasks',

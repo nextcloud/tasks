@@ -1,9 +1,8 @@
+import { mount } from '@vue/test-utils'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { createStore } from 'vuex'
 import SubtaskVisibilityToggles from '../../../../src/components/SubtaskVisibilityToggles.vue'
 import tasks from '../../../../src/store/tasks.js'
-
-import { mount } from '@vue/test-utils'
-import { createStore } from 'vuex'
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 
 describe('SubtaskVisibilityToggles.vue', () => {
 	'use strict'

@@ -1,8 +1,7 @@
-import HeaderBar from '../../../../src/components/HeaderBar.vue'
-import { store } from '../setupStore.js'
-
 import { shallowMount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
+import HeaderBar from '../../../../src/components/HeaderBar.vue'
+import { store } from '../setupStore.js'
 
 describe('HeaderBar.vue', () => {
 	'use strict'
@@ -20,7 +19,7 @@ describe('HeaderBar.vue', () => {
 				},
 			},
 		})
-		const children = Array.from(wrapper.element.children).map(element => element.tagName.toLowerCase())
+		const children = Array.from(wrapper.element.children).map((element) => element.tagName.toLowerCase())
 		const togglesIndex = children.indexOf('subtask-visibility-toggles-stub')
 		const filterIndex = children.indexOf('filter-dropdown-stub')
 
