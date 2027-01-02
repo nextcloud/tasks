@@ -20,11 +20,10 @@
  *
  */
 
-import ICAL from 'ical.js'
 import moment from '@nextcloud/moment'
-
-import Task from '../models/task.js'
+import ICAL from 'ical.js'
 import { getDefaultRecurrenceRuleObject } from '../models/recurrenceRule.js'
+import Task from '../models/task.js'
 import { randomUUID } from './crypto.js'
 
 /**

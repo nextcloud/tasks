@@ -16,16 +16,15 @@
  *
  */
 
+import { describe, expect, it, vi } from 'vitest'
+import Task from '../../../../src/models/task.js'
 import calendarsModule from '../../../../src/store/calendars.js'
 import tasksModule from '../../../../src/store/tasks.js'
-import Task from '../../../../src/models/task.js'
 import { loadICS } from '../../../assets/loadAsset.js'
-
-import { describe, expect, it, vi } from 'vitest'
 
 const { actions, mutations } = tasksModule
 
-const createContext = (stubs = {}) => {
+function createContext(stubs = {}) {
 	const state = { tasks: {}, deletedTasks: {}, deleteInterval: null }
 	const calendar = {
 		id: 'calendar-1',
@@ -65,8 +64,8 @@ const createContext = (stubs = {}) => {
 		return undefined
 	})
 	context.getters = {
-		getParentTask: (task) => Object.values(calendar.tasks).find(search => search.uid === task.related) || null,
-		getTaskByUid: (uid) => Object.values(calendar.tasks).find(task => task.uid === uid) || null,
+		getParentTask: (task) => Object.values(calendar.tasks).find((search) => search.uid === task.related) || null,
+		getTaskByUid: (uid) => Object.values(calendar.tasks).find((task) => task.uid === uid) || null,
 	}
 	const register = (task) => {
 		task.calendar = calendar
@@ -81,7 +80,7 @@ const createContext = (stubs = {}) => {
 	return { context, calendar, register }
 }
 
-const createRecurringTaskWithSubtasks = () => {
+function createRecurringTaskWithSubtasks() {
 	const parent = new Task(loadICS('vcalendars/vcalendar-recurring-subtasks-parent'), {})
 	const openSubtask = new Task(loadICS('vcalendars/vcalendar-recurring-subtasks-open'), {})
 	const completedSubtask = new Task(loadICS('vcalendars/vcalendar-recurring-subtasks-completed'), {})
@@ -111,17 +110,17 @@ describe('store/tasks - recurring completion', () => {
 		expect(occurrence.vtodo.getFirstProperty('rrule')).toBe(null)
 		expect(calendar.dav.createVObject).toHaveBeenCalledTimes(3)
 
-		const snapshots = Object.values(calendar.tasks).filter(task => {
+		const snapshots = Object.values(calendar.tasks).filter((task) => {
 			return task !== parent && task !== openSubtask && task !== completedSubtask
 		})
 		expect(snapshots).toHaveLength(3)
 
-		const openSnapshot = snapshots.find(task => task.summary === 'Open subtask')
+		const openSnapshot = snapshots.find((task) => task.summary === 'Open subtask')
 		expect(openSnapshot.status).toBe('COMPLETED')
 		expect(openSnapshot.complete).toBe(100)
 		expect(openSnapshot.related).toBe(occurrence.uid)
 
-		const completedSnapshot = snapshots.find(task => task.summary === 'Completed subtask')
+		const completedSnapshot = snapshots.find((task) => task.summary === 'Completed subtask')
 		expect(completedSnapshot.completedDateMoment.isSame(completedSubtask.completedDateMoment)).toBe(true)
 
 		// The original subtasks stay open for the next occurrence.
@@ -276,7 +275,7 @@ describe('store/tasks - recurring completion', () => {
 		expect(task.completed).toBe(false)
 		expect(task.status).toBe(null)
 
-		const occurrence = Object.values(calendar.tasks).find(search => search.uid !== task.uid)
+		const occurrence = Object.values(calendar.tasks).find((search) => search.uid !== task.uid)
 		expect(occurrence.status).toBe('COMPLETED')
 		expect(occurrence.complete).toBe(100)
 		expect(occurrence.vtodo.getFirstProperty('rrule')).toBe(null)

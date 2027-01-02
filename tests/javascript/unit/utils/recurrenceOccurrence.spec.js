@@ -16,14 +16,13 @@
  *
  */
 
+import { describe, expect, it } from 'vitest'
 import Task from '../../../../src/models/task.js'
 import {
 	buildCompletedOccurrenceTask,
 	getNextOccurrence,
 } from '../../../../src/utils/recurrenceOccurrence.js'
 import { loadICS } from '../../../assets/loadAsset.js'
-
-import { describe, expect, it } from 'vitest'
 
 describe('utils/recurrenceOccurrence', () => {
 	'use strict'
@@ -63,7 +62,7 @@ describe('utils/recurrenceOccurrence', () => {
 
 			expect(occurrence.related).toBe(null)
 			const sibling = occurrence.vtodo.getAllProperties('related-to')
-				.find(property => property.getFirstParameter('reltype') === 'SIBLING')
+				.find((property) => property.getFirstParameter('reltype') === 'SIBLING')
 			expect(sibling.getFirstValue()).toBe(task.uid)
 		})
 
