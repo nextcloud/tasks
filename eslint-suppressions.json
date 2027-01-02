@@ -1154,7 +1154,7 @@
   },
   "tests/javascript/unit/components/TaskDragContainer.spec.js": {
     "@stylistic/arrow-parens": {
-      "count": 15
+      "count": 14
     },
     "@stylistic/max-statements-per-line": {
       "count": 14

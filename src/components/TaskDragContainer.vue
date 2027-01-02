@@ -36,6 +36,8 @@ License along with this library. If not, see <http://www.gnu.org/licenses/>.
 </template>
 
 <script>
+import { showSuccess } from '@nextcloud/dialogs'
+import { translate as t } from '@nextcloud/l10n'
 import Task from '../models/task.js'
 import { sort } from '../store/storeHelper.js'
 
@@ -166,6 +168,20 @@ export default {
 		onEnd($event) {
 			// Don't do anything if the tasks are not sorted but moved.
 			if ($event.to !== $event.from) {
+				return
+			}
+			if ($event.newIndex === $event.oldIndex) {
+				return
+			}
+			if (this.sortOrder !== 'manual') {
+				const sortedTasks = sort([...this.tasks], this.sortOrder, this.sortDirection)
+				sortedTasks.splice($event.newIndex, 0, sortedTasks.splice($event.oldIndex, 1)[0])
+				if (this.sortDirection) {
+					sortedTasks.reverse()
+				}
+				sortedTasks.forEach((task, order) => this.setSortOrder({ task, order }))
+				this.$store.dispatch('setSetting', { type: 'sortOrder', value: 'manual' })
+				showSuccess(t('tasks', 'Sort order changed to manual.'))
 				return
 			}
 			/**
