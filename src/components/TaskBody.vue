@@ -44,6 +44,7 @@ License along with this library. If not, see <http://www.gnu.org/licenses/>.
 				class="no-nav"
 				:cancelled="task.status === 'CANCELLED'"
 				:read-only="readOnly"
+				:title="deckReadOnlyHint"
 				:priority-class="priorityClass"
 				@toggle-completed="toggleCompleted(task)" />
 			<!-- Info: summary, progress & tags -->
@@ -148,6 +149,7 @@ License along with this library. If not, see <http://www.gnu.org/licenses/>.
 				</NcActions>
 				<NcActions :disabled="readOnly" :class="[{ priority: task.priority }, priorityClass]" class="reactive no-nav">
 					<NcActionButton :disabled="readOnly"
+						:title="deckReadOnlyHint"
 						@click="toggleStarred(task)">
 						<template #icon>
 							<Star :size="20" />
@@ -204,6 +206,7 @@ import TaskDragContainer from './TaskDragContainer.vue'
 import Task from '../models/task.js'
 import openNewTask from '../mixins/openNewTask.js'
 import { startDateString } from '../utils/dateStrings.js'
+import { deckReadOnlyHint } from '../utils/deck.js'
 
 import { emit } from '@nextcloud/event-bus'
 import { translate as t, translatePlural as n } from '@nextcloud/l10n'
@@ -483,6 +486,10 @@ export default {
 		 */
 		readOnly() {
 			return this.task.calendar.readOnly || (this.task.calendar.isSharedWithMe && this.task.class !== 'PUBLIC')
+		},
+
+		deckReadOnlyHint() {
+			return deckReadOnlyHint(this.task.calendar)
 		},
 	},
 

@@ -34,6 +34,10 @@ License along with this library. If not, see <http://www.gnu.org/licenses/>.
 		@submit-name="saveSummary()"
 		@close="closeAppSidebar()">
 		<template v-if="task" #description>
+			<NcNoteCard v-if="deckReadOnlyHint"
+				class="read-only-hint"
+				type="info"
+				:text="deckReadOnlyHint" />
 			<DateTimePickerItem v-show="!readOnly || task.start"
 				:date="task.startMoment"
 				:value="newStartDate"
@@ -153,6 +157,7 @@ License along with this library. If not, see <http://www.gnu.org/licenses/>.
 			<TaskCheckbox :completed="task.completed"
 				:cancelled="task.status === 'CANCELLED'"
 				:read-only="readOnly"
+				:title="deckReadOnlyHint"
 				:priority-class="priorityClass"
 				@toggle-completed="toggleCompleted(task)" />
 		</template>
@@ -313,6 +318,7 @@ import NcEmptyContent from '@nextcloud/vue/components/NcEmptyContent'
 import NcAppSidebar from '@nextcloud/vue/components/NcAppSidebar'
 import NcAppSidebarTab from '@nextcloud/vue/components/NcAppSidebarTab'
 import NcLoadingIcon from '@nextcloud/vue/components/NcLoadingIcon'
+import NcNoteCard from '@nextcloud/vue/components/NcNoteCard'
 import { generateUrl } from '@nextcloud/router'
 
 import Bell from 'vue-material-design-icons/BellOutline.vue'
@@ -345,6 +351,7 @@ export default {
 		NcActionButton,
 		NcActionLink,
 		NcLoadingIcon,
+		NcNoteCard,
 		AlarmList,
 		CheckboxItem,
 		DateTimePickerItem,
@@ -646,6 +653,11 @@ export default {
 			}
 			return null
 		},
+
+		deckReadOnlyHint() {
+			return this.deckLink && this.readOnly ? t('tasks', 'Tasks from Deck are read-only') : undefined
+		},
+
 		startDateString() {
 			if (this.task.startMoment.isValid()) {
 				return startDateString(this.task)
@@ -980,6 +992,10 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+.read-only-hint {
+	flex-grow: 1;
+}
+
 .app-sidebar {
 	:deep() {
 		.app-sidebar {
