@@ -131,8 +131,17 @@ export default {
 		filter(query) {
 			this.$store.commit('setSearchQuery', query)
 		},
+		/**
+		 * The server resets the search not only when the user empties the search field,
+		 * but also when the search is closed. In the latter case we keep the filter,
+		 * so that the user can work with the tasks found. It can be reset in the filter menu.
+		 */
 		cleanSearch() {
-			this.$store.commit('setSearchQuery', '')
+			const activeElement = document.activeElement
+			const isSearchFieldFocused = activeElement?.tagName === 'INPUT' && !activeElement.closest('#content-vue')
+			if (isSearchFieldFocused) {
+				this.$store.commit('setSearchQuery', '')
+			}
 		},
 	},
 }

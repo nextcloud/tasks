@@ -435,9 +435,6 @@
     }
   },
   "src/components/FilterDropdown.vue": {
-    "@nextcloud/no-deprecated-library-props": {
-      "count": 1
-    },
     "perfectionist/sort-imports": {
       "count": 4
     },

@@ -22,7 +22,7 @@ License along with this library. If not, see <http://www.gnu.org/licenses/>.
 <template>
 	<NcActions class="filter reactive"
 		force-menu
-		:type="isFilterActive ? 'primary' : 'tertiary'"
+		:variant="isFilterActive ? 'primary' : 'tertiary'"
 		:title="t('tasks', 'Active filter')">
 		<template #icon>
 			<span class="material-design-icon">
