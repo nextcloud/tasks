@@ -56,7 +56,7 @@ License along with this library. If not, see <http://www.gnu.org/licenses/>.
 						@click="setInitialRoute(`/calendars/${element.id}`)" />
 				</template>
 			</Sortable>
-			<NcAppNavigationItem v-click-outside="() => {creating = false}"
+			<NcAppNavigationItem v-click-outside="[() => {creating = false}, { ignore: ['.v-popper__popper'] }]"
 				:name="t('tasks', 'Add List…')"
 				:class="{'collection--edit': creating}"
 				class="collection reactive"

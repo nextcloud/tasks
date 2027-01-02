@@ -78,10 +78,7 @@
       "count": 1
     },
     "vue/new-line-between-multi-line-property": {
-      "count": 7
-    },
-    "vue/space-infix-ops": {
-      "count": 1
+      "count": 2
     }
   },
   "src/components/AppNavigation/ListItemCalendar.vue": {
