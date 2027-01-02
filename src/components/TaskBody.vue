@@ -487,7 +487,7 @@ export default {
 	},
 
 	watch: {
-		'$route.params.taskId'() {
+		'$route.params.taskId': function() {
 			this.scrollToOpenTask()
 		},
 	},
