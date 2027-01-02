@@ -21,8 +21,13 @@
  */
 
 import { translate as t, translatePlural as n } from '@nextcloud/l10n'
-import moment from '@nextcloud/moment'
+import dayjs from 'dayjs'
+import duration from 'dayjs/plugin/duration'
+import relativeTime from 'dayjs/plugin/relativeTime'
 import { convertTimeZone } from './alarms.js'
+
+dayjs.extend(duration)
+dayjs.extend(relativeTime)
 
 /**
  * Returns a formatted string for the due date
@@ -168,7 +173,7 @@ export function formatAlarm(alarm, isAllDay, currentUserTimezone, locale) {
 			date.setMinutes(alarm.relativeMinutesAllDay)
 			date.setSeconds(0)
 			date.setMilliseconds(0)
-			const formattedHourMinute = moment(date).locale(locale).format('LT')
+			const formattedHourMinute = dayjs(date).locale(locale).format('LT')
 
 			if (alarm.relativeTrigger < 0) {
 				if (alarm.relativeUnitAllDay === 'days') {
@@ -200,7 +205,7 @@ export function formatAlarm(alarm, isAllDay, currentUserTimezone, locale) {
 				}
 			}
 
-			const time = moment.duration(Math.abs(alarm.relativeTrigger), 'seconds').locale(locale).humanize()
+			const time = dayjs.duration(Math.abs(alarm.relativeTrigger), 'seconds').locale(locale).humanize()
 
 			if (alarm.relativeTrigger < 0) {
 				if (alarm.relativeIsRelatedToStart) {
@@ -220,7 +225,7 @@ export function formatAlarm(alarm, isAllDay, currentUserTimezone, locale) {
 		// Absolute trigger
 		// There are no timezones in the VALARM component, since dates can only be relative or saved as UTC.
 		const currentUserTimezoneDate = convertTimeZone(alarm.absoluteDate, currentUserTimezone)
-		return moment(currentUserTimezoneDate).locale(locale).calendar(null, {
+		return dayjs(currentUserTimezoneDate).locale(locale).calendar(null, {
 			sameElse: 'LLL', // Overwrites the default `DD/MM/YYYY` (which misses the time)
 		})
 	}

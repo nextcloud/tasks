@@ -336,11 +336,8 @@
     "no-useless-assignment": {
       "count": 1
     },
-    "perfectionist/sort-imports": {
-      "count": 4
-    },
     "perfectionist/sort-named-imports": {
-      "count": 2
+      "count": 1
     },
     "vue/attribute-hyphenation": {
       "count": 9
@@ -877,9 +874,6 @@
     },
     "no-unused-vars": {
       "count": 1
-    },
-    "perfectionist/sort-imports": {
-      "count": 2
     },
     "perfectionist/sort-named-exports": {
       "count": 3

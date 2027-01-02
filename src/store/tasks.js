@@ -32,7 +32,7 @@ import { DateTimeValue, RecurValue } from '@nextcloud/calendar-js'
 import { showError } from '@nextcloud/dialogs'
 import { emit } from '@nextcloud/event-bus'
 import { translate as t } from '@nextcloud/l10n'
-import moment from '@nextcloud/moment'
+import dayjs from 'dayjs'
 
 import ICAL from 'ical.js'
 import { randomUUID } from '../utils/crypto.js'
@@ -633,7 +633,7 @@ const mutations = {
 	 * @param {object} state The store data
 	 * @param {object} data Destructuring object
 	 * @param {Task} data.task The task
-	 * @param {moment} data.due The due date moment
+	 * @param {dayjs} data.due The due date moment
 	 * @param {boolean} data.allDay Whether the date is all-day
 	 */
 	setDue(state, { task, due, allDay }) {
@@ -647,7 +647,7 @@ const mutations = {
 			if (start.isValid() && due.isBefore(start)) {
 				const currentdue = task.dueMoment
 				if (currentdue.isValid()) {
-					start.subtract(currentdue.diff(due), 'ms')
+					start = start.subtract(currentdue.diff(due), 'ms')
 				} else {
 					start = due.clone()
 				}
@@ -664,7 +664,7 @@ const mutations = {
 	 * @param {object} state The store data
 	 * @param {object} data Destructuring object
 	 * @param {Task} data.task The task
-	 * @param {moment} data.start The start date moment
+	 * @param {dayjs} data.start The start date moment
 	 * @param {boolean} data.allDay Whether the date is all-day
 	 */
 	setStart(state, { task, start, allDay }) {
@@ -678,7 +678,7 @@ const mutations = {
 			if (due.isValid() && start.isAfter(due)) {
 				const currentstart = task.startMoment
 				if (currentstart.isValid()) {
-					due.add(start.diff(currentstart), 'ms')
+					due = due.add(start.diff(currentstart), 'ms')
 				} else {
 					due = start.clone()
 				}
@@ -700,7 +700,7 @@ const mutations = {
 	setCompletedDate(state, { task, completedDate }) {
 		if (completedDate !== null) {
 			// Check that the completed date is in the past.
-			const now = moment(ICAL.Time.fromJSDate(new Date(), true), 'YYYYMMDDTHHmmssZ')
+			const now = dayjs(ICAL.Time.fromJSDate(new Date(), true), 'YYYYMMDDTHHmmssZ')
 			if (completedDate.isAfter(now)) {
 				showError(t('tasks', 'Completion date must be in the past.'))
 				return
@@ -1562,12 +1562,12 @@ const actions = {
 	async setDate(context, { task, day }) {
 		const start = task.startMoment.startOf('day')
 		const due = task.dueMoment.startOf('day')
-		day = moment().startOf('day').add(day, 'days')
+		day = dayjs().startOf('day').add(day, 'days')
 
 		let diff
 		// Adjust start date
 		if (start.isValid()) {
-			diff = start.diff(moment().startOf('day'), 'days')
+			diff = start.diff(dayjs().startOf('day'), 'days')
 			diff = diff < 0 ? 0 : diff
 			if (diff !== day) {
 				const newStart = task.startMoment.year(day.year()).month(day.month()).date(day.date())
@@ -1576,7 +1576,7 @@ const actions = {
 			}
 		// Adjust due date if start is not set but due is
 		} else if (due.isValid()) {
-			diff = due.diff(moment().startOf('day'), 'days')
+			diff = due.diff(dayjs().startOf('day'), 'days')
 			diff = diff < 0 ? 0 : diff
 			if (diff !== day) {
 				const newDue = task.dueMoment.year(day.year()).month(day.month()).date(day.date())
@@ -1900,16 +1900,16 @@ const actions = {
 			// For UNTIL rules, this correctly returns null when we've passed the end date
 			// For COUNT rules, we ignore the iterator's count tracking since we handle it separately
 			if (nextOccurrence) {
-				// Build moment directly from floating time components to preserve local time
+				// Build the date directly from floating time components to preserve local time
 				// toJSDate() on floating times interprets values as UTC, causing timezone shift
-				const nextMoment = moment({
-					year: nextOccurrence.year,
-					month: nextOccurrence.month - 1, // moment months are 0-indexed
-					date: nextOccurrence.day,
-					hour: nextOccurrence.hour,
-					minute: nextOccurrence.minute,
-					second: nextOccurrence.second,
-				})
+				const nextMoment = dayjs(new Date(
+					nextOccurrence.year,
+					nextOccurrence.month - 1, // months are 0-indexed
+					nextOccurrence.day,
+					nextOccurrence.hour,
+					nextOccurrence.minute,
+					nextOccurrence.second,
+				))
 
 				// Calculate offset between start and due if both are set
 				let startOffset = null
