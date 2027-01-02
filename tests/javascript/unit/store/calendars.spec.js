@@ -5,8 +5,8 @@
 
 import { showError } from '@nextcloud/dialogs'
 import { describe, expect, it, vi } from 'vitest'
-
 import calendars from '../../../../src/store/calendars.js'
+import logger from '../../../../src/utils/logger.js'
 
 vi.mock('@nextcloud/dialogs', () => ({
 	showError: vi.fn(),
@@ -56,7 +56,7 @@ describe('calendars store', () => {
 				getTaskByUid: () => undefined,
 			},
 		}
-		const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {})
+		const loggerError = vi.spyOn(logger, 'error').mockImplementation(() => {})
 
 		const result = await calendars.actions.getTasksFromCalendar(context, { calendar })
 
@@ -65,12 +65,12 @@ describe('calendars store', () => {
 		expect(commits.some(([name]) => name === 'deleteCalendar')).toBe(false)
 		const append = commits.find(([name]) => name === 'appendTasksToCalendar')
 		expect(append[1].tasks).toHaveLength(1)
-		expect(consoleError).toHaveBeenCalledWith(
+		expect(loggerError).toHaveBeenCalledWith(
 			'Could not load task from /remote.php/dav/calendars/user/test/broken.ics',
-			expect.any(Error),
+			{ error: expect.any(Error) },
 		)
 		expect(showError).toHaveBeenCalledWith('One or more tasks could not be loaded because their calendar data is invalid.')
 
-		consoleError.mockRestore()
+		loggerError.mockRestore()
 	})
 })

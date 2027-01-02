@@ -39,6 +39,7 @@ import Task from '../models/task.js'
 import { isParentInList, searchSubTasks } from './storeHelper.js'
 import { findVTODObyState } from './cdav-requests.js'
 import { detectColor, uidToHexColor } from '../utils/color.js'
+import logger from '../utils/logger.js'
 import { mapCDavObjectToCalendarObject } from '../models/calendarObject.js'
 
 const calendarModel = {
@@ -833,7 +834,7 @@ const actions = {
 						tasks.push(task)
 					} catch (error) {
 						failedTasks++
-						console.error('Could not load task from ' + item.url, error)
+						logger.error('Could not load task from ' + item.url, { error })
 					}
 				})
 				if (failedTasks > 0) {
