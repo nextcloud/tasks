@@ -494,9 +494,6 @@
     }
   },
   "src/components/Repeat/RepeatEndRepeat.vue": {
-    "@nextcloud/no-deprecated-library-props": {
-      "count": 1
-    },
     "@stylistic/indent": {
       "count": 9
     },
@@ -794,9 +791,6 @@
     },
     "no-useless-assignment": {
       "count": 1
-    },
-    "perfectionist/sort-imports": {
-      "count": 2
     }
   },
   "src/router.js": {
@@ -906,9 +900,6 @@
     },
     "no-unused-vars": {
       "count": 10
-    },
-    "perfectionist/sort-imports": {
-      "count": 3
     },
     "prefer-object-has-own": {
       "count": 1

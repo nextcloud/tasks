@@ -24,16 +24,15 @@
  *
  */
 
-import moment from '@nextcloud/moment'
-
-import ICAL from 'ical.js'
 import { RecurValue } from '@nextcloud/calendar-js'
+import moment from '@nextcloud/moment'
+import ICAL from 'ical.js'
+import { markRaw } from 'vue'
 import { randomUUID } from '../utils/crypto.js'
 import {
 	getDefaultRecurrenceRuleObject,
 	mapRecurrenceRuleValueToRecurrenceRuleObject,
 } from './recurrenceRule.js'
-import {markRaw} from "vue";
 
 /**
  * Removes empty values from BYMONTHDAY lists before parsing. Some CalDAV
