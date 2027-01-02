@@ -108,7 +108,8 @@ appstore: clean build-js-production
 	--exclude=/.babelrc.js \
 	--exclude=/.codecov.yml \
 	--exclude=/.editorconfig \
-	--exclude=/.eslintrc.cjs \
+	--exclude=/eslint.config.js \
+	--exclude=/eslint-suppressions.json \
 	--exclude=/.gitattributes \
 	--exclude=/.gitignore \
 	--exclude=/.phpunit.result.cache \
