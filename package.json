@@ -13,8 +13,8 @@
     "build": "vite build --mode production",
     "dev": "vite build --mode development",
     "watch": "vite build --mode development --watch",
-    "lint": "eslint --ext .js,.vue src tests",
-    "lint:fix": "eslint --ext .js,.vue src tests --fix",
+    "lint": "eslint src tests",
+    "lint:fix": "eslint src tests --fix",
     "stylelint": "stylelint 'css/**/*.scss'",
     "stylelint:fix": "stylelint 'css/**/*.scss' --fix",
     "test": "vitest run"

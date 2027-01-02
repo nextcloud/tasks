@@ -1,0 +1,1241 @@
+{
+  "src/App.vue": {
+    "@stylistic/arrow-parens": {
+      "count": 2
+    },
+    "@stylistic/exp-list-style": {
+      "count": 1
+    },
+    "@stylistic/function-paren-newline": {
+      "count": 1
+    },
+    "@stylistic/implicit-arrow-linebreak": {
+      "count": 1
+    },
+    "perfectionist/sort-imports": {
+      "count": 3
+    },
+    "vue/attribute-hyphenation": {
+      "count": 1
+    },
+    "vue/new-line-between-multi-line-property": {
+      "count": 10
+    }
+  },
+  "src/components/AppNavigation/AppNavigationSettings.vue": {
+    "@stylistic/arrow-parens": {
+      "count": 1
+    },
+    "perfectionist/sort-imports": {
+      "count": 3
+    },
+    "perfectionist/sort-named-imports": {
+      "count": 2
+    },
+    "vue/new-line-between-multi-line-property": {
+      "count": 7
+    }
+  },
+  "src/components/AppNavigation/CalendarShare.vue": {
+    "@nextcloud/no-deprecated-library-props": {
+      "count": 1
+    },
+    "@stylistic/arrow-parens": {
+      "count": 1
+    },
+    "no-unused-vars": {
+      "count": 2
+    },
+    "perfectionist/sort-imports": {
+      "count": 2
+    },
+    "vue/attribute-hyphenation": {
+      "count": 2
+    },
+    "vue/new-line-between-multi-line-property": {
+      "count": 7
+    }
+  },
+  "src/components/AppNavigation/CalendarSharee.vue": {
+    "no-console": {
+      "count": 2
+    },
+    "perfectionist/sort-imports": {
+      "count": 1
+    },
+    "vue/attribute-hyphenation": {
+      "count": 4
+    },
+    "vue/new-line-between-multi-line-property": {
+      "count": 7
+    },
+    "vue/v-on-event-hyphenation": {
+      "count": 1
+    }
+  },
+  "src/components/AppNavigation/Colorpicker.vue": {
+    "vue/multi-word-component-names": {
+      "count": 1
+    },
+    "vue/new-line-between-multi-line-property": {
+      "count": 7
+    },
+    "vue/space-infix-ops": {
+      "count": 1
+    }
+  },
+  "src/components/AppNavigation/ListItemCalendar.vue": {
+    "@stylistic/exp-list-style": {
+      "count": 3
+    },
+    "@stylistic/function-call-argument-newline": {
+      "count": 1
+    },
+    "@stylistic/function-paren-newline": {
+      "count": 4
+    },
+    "@stylistic/indent": {
+      "count": 5
+    },
+    "@stylistic/max-statements-per-line": {
+      "count": 2
+    },
+    "no-console": {
+      "count": 2
+    },
+    "no-unused-vars": {
+      "count": 1
+    },
+    "perfectionist/sort-imports": {
+      "count": 9
+    },
+    "perfectionist/sort-named-imports": {
+      "count": 3
+    },
+    "vue/attribute-hyphenation": {
+      "count": 8
+    },
+    "vue/new-line-between-multi-line-property": {
+      "count": 23
+    },
+    "vue/v-on-event-hyphenation": {
+      "count": 2
+    }
+  },
+  "src/components/AppNavigation/Trashbin.vue": {
+    "@stylistic/arrow-parens": {
+      "count": 3
+    },
+    "@stylistic/function-paren-newline": {
+      "count": 2
+    },
+    "@stylistic/indent": {
+      "count": 19
+    },
+    "@stylistic/indent-binary-ops": {
+      "count": 1
+    },
+    "@stylistic/padded-blocks": {
+      "count": 1
+    },
+    "no-empty": {
+      "count": 1
+    },
+    "no-unused-vars": {
+      "count": 1
+    },
+    "perfectionist/sort-imports": {
+      "count": 7
+    },
+    "perfectionist/sort-named-imports": {
+      "count": 1
+    },
+    "vue/attribute-hyphenation": {
+      "count": 2
+    },
+    "vue/comma-spacing": {
+      "count": 3
+    },
+    "vue/multi-word-component-names": {
+      "count": 1
+    },
+    "vue/new-line-between-multi-line-property": {
+      "count": 8
+    }
+  },
+  "src/components/AppSidebar/Alarm/AlarmDateTimePickerModal.vue": {
+    "perfectionist/sort-imports": {
+      "count": 1
+    },
+    "vue/new-line-between-multi-line-property": {
+      "count": 4
+    }
+  },
+  "src/components/AppSidebar/Alarm/AlarmList.vue": {
+    "perfectionist/sort-imports": {
+      "count": 3
+    },
+    "vue/attribute-hyphenation": {
+      "count": 5
+    },
+    "vue/new-line-between-multi-line-property": {
+      "count": 10
+    },
+    "vue/v-on-event-hyphenation": {
+      "count": 3
+    }
+  },
+  "src/components/AppSidebar/Alarm/AlarmListItem.vue": {
+    "perfectionist/sort-imports": {
+      "count": 3
+    },
+    "perfectionist/sort-named-imports": {
+      "count": 1
+    },
+    "vue/attribute-hyphenation": {
+      "count": 7
+    },
+    "vue/new-line-between-multi-line-property": {
+      "count": 17
+    },
+    "vue/v-on-event-hyphenation": {
+      "count": 2
+    }
+  },
+  "src/components/AppSidebar/Alarm/AlarmListNew.vue": {
+    "@nextcloud/no-deprecated-library-props": {
+      "count": 1
+    },
+    "perfectionist/sort-imports": {
+      "count": 2
+    },
+    "perfectionist/sort-named-imports": {
+      "count": 2
+    },
+    "vue/attribute-hyphenation": {
+      "count": 8
+    },
+    "vue/new-line-between-multi-line-property": {
+      "count": 12
+    },
+    "vue/v-on-event-hyphenation": {
+      "count": 1
+    }
+  },
+  "src/components/AppSidebar/Alarm/AlarmRelationDeletionModal.vue": {
+    "vue/comma-dangle": {
+      "count": 1
+    },
+    "vue/new-line-between-multi-line-property": {
+      "count": 3
+    }
+  },
+  "src/components/AppSidebar/Alarm/AlarmRelativeTimePickerModal.vue": {
+    "vue/attribute-hyphenation": {
+      "count": 3
+    },
+    "vue/new-line-between-multi-line-property": {
+      "count": 7
+    }
+  },
+  "src/components/AppSidebar/Alarm/AlarmTimeUnitSelect.vue": {
+    "@stylistic/arrow-parens": {
+      "count": 1
+    },
+    "vue/attribute-hyphenation": {
+      "count": 3
+    },
+    "vue/new-line-between-multi-line-property": {
+      "count": 8
+    }
+  },
+  "src/components/AppSidebar/CalendarPickerItem.vue": {
+    "@stylistic/arrow-parens": {
+      "count": 2
+    },
+    "@stylistic/indent": {
+      "count": 6
+    },
+    "perfectionist/sort-imports": {
+      "count": 1
+    },
+    "vue/attribute-hyphenation": {
+      "count": 4
+    },
+    "vue/new-line-between-multi-line-property": {
+      "count": 7
+    }
+  },
+  "src/components/AppSidebar/CalendarPickerOption.vue": {
+    "vue/attribute-hyphenation": {
+      "count": 3
+    },
+    "vue/new-line-between-multi-line-property": {
+      "count": 7
+    }
+  },
+  "src/components/AppSidebar/CheckboxItem.vue": {
+    "vue/new-line-between-multi-line-property": {
+      "count": 4
+    }
+  },
+  "src/components/AppSidebar/DateTimePickerItem.vue": {
+    "perfectionist/sort-imports": {
+      "count": 1
+    },
+    "vue/attribute-hyphenation": {
+      "count": 6
+    },
+    "vue/comma-dangle": {
+      "count": 1
+    },
+    "vue/new-line-between-multi-line-property": {
+      "count": 9
+    },
+    "vue/v-on-event-hyphenation": {
+      "count": 2
+    }
+  },
+  "src/components/AppSidebar/MultiselectItem.vue": {
+    "@nextcloud/no-deprecated-library-props": {
+      "count": 1
+    },
+    "perfectionist/sort-imports": {
+      "count": 1
+    },
+    "vue/attribute-hyphenation": {
+      "count": 3
+    },
+    "vue/new-line-between-multi-line-property": {
+      "count": 7
+    }
+  },
+  "src/components/AppSidebar/MultiselectOption.vue": {
+    "vue/new-line-between-multi-line-property": {
+      "count": 2
+    }
+  },
+  "src/components/AppSidebar/NotesItem.vue": {
+    "@stylistic/function-paren-newline": {
+      "count": 2
+    },
+    "perfectionist/sort-imports": {
+      "count": 5
+    },
+    "vue/new-line-between-multi-line-property": {
+      "count": 10
+    }
+  },
+  "src/components/AppSidebar/RecurrenceItem.vue": {
+    "@nextcloud/no-deprecated-library-props": {
+      "count": 1
+    },
+    "@stylistic/arrow-parens": {
+      "count": 1
+    },
+    "@stylistic/indent": {
+      "count": 10
+    },
+    "no-useless-assignment": {
+      "count": 1
+    },
+    "perfectionist/sort-imports": {
+      "count": 4
+    },
+    "perfectionist/sort-named-imports": {
+      "count": 2
+    },
+    "vue/attribute-hyphenation": {
+      "count": 9
+    },
+    "vue/comma-dangle": {
+      "count": 1
+    },
+    "vue/new-line-between-multi-line-property": {
+      "count": 13
+    },
+    "vue/v-on-event-hyphenation": {
+      "count": 23
+    }
+  },
+  "src/components/AppSidebar/SliderItem.vue": {
+    "perfectionist/sort-imports": {
+      "count": 1
+    },
+    "vue/comma-dangle": {
+      "count": 1
+    },
+    "vue/new-line-between-multi-line-property": {
+      "count": 5
+    },
+    "vue/quote-props": {
+      "count": 1
+    }
+  },
+  "src/components/AppSidebar/TagsItem.vue": {
+    "@nextcloud/no-deprecated-library-props": {
+      "count": 1
+    },
+    "perfectionist/sort-imports": {
+      "count": 2
+    },
+    "vue/attribute-hyphenation": {
+      "count": 4
+    },
+    "vue/new-line-between-multi-line-property": {
+      "count": 8
+    },
+    "vue/v-on-event-hyphenation": {
+      "count": 1
+    }
+  },
+  "src/components/AppSidebar/TextItem.vue": {
+    "@stylistic/function-paren-newline": {
+      "count": 2
+    },
+    "perfectionist/sort-imports": {
+      "count": 1
+    },
+    "vue/comma-dangle": {
+      "count": 1
+    },
+    "vue/new-line-between-multi-line-property": {
+      "count": 3
+    },
+    "vue/quote-props": {
+      "count": 1
+    }
+  },
+  "src/components/CreateMultipleTasksDialog.vue": {
+    "@stylistic/arrow-parens": {
+      "count": 2
+    },
+    "perfectionist/sort-imports": {
+      "count": 2
+    },
+    "vue/block-spacing": {
+      "count": 2
+    },
+    "vue/new-line-between-multi-line-property": {
+      "count": 5
+    }
+  },
+  "src/components/DeleteCompletedModal.vue": {
+    "@stylistic/function-paren-newline": {
+      "count": 2
+    },
+    "perfectionist/sort-imports": {
+      "count": 2
+    },
+    "perfectionist/sort-named-imports": {
+      "count": 2
+    },
+    "vue/attribute-hyphenation": {
+      "count": 1
+    },
+    "vue/new-line-between-multi-line-property": {
+      "count": 13
+    }
+  },
+  "src/components/FilterDropdown.vue": {
+    "@nextcloud/no-deprecated-library-props": {
+      "count": 1
+    },
+    "perfectionist/sort-imports": {
+      "count": 4
+    },
+    "vue/attribute-hyphenation": {
+      "count": 5
+    },
+    "vue/new-line-between-multi-line-property": {
+      "count": 3
+    },
+    "vue/v-on-event-hyphenation": {
+      "count": 1
+    }
+  },
+  "src/components/HeaderBar.vue": {
+    "@stylistic/indent": {
+      "count": 9
+    },
+    "perfectionist/sort-imports": {
+      "count": 5
+    },
+    "perfectionist/sort-named-imports": {
+      "count": 1
+    },
+    "vue/attribute-hyphenation": {
+      "count": 5
+    },
+    "vue/new-line-between-multi-line-property": {
+      "count": 5
+    },
+    "vue/v-on-event-hyphenation": {
+      "count": 1
+    }
+  },
+  "src/components/LoadCompletedButton.vue": {
+    "@stylistic/arrow-parens": {
+      "count": 2
+    },
+    "@stylistic/function-paren-newline": {
+      "count": 2
+    },
+    "perfectionist/sort-imports": {
+      "count": 2
+    },
+    "vue/new-line-between-multi-line-property": {
+      "count": 5
+    }
+  },
+  "src/components/NcProgressBar.vue": {
+    "vue/new-line-between-multi-line-property": {
+      "count": 10
+    },
+    "vue/space-infix-ops": {
+      "count": 1
+    }
+  },
+  "src/components/Repeat/RepeatEndRepeat.vue": {
+    "@nextcloud/no-deprecated-library-props": {
+      "count": 1
+    },
+    "@stylistic/indent": {
+      "count": 9
+    },
+    "no-console": {
+      "count": 1
+    },
+    "perfectionist/sort-imports": {
+      "count": 1
+    },
+    "perfectionist/sort-named-imports": {
+      "count": 2
+    },
+    "vue/attribute-hyphenation": {
+      "count": 3
+    },
+    "vue/v-on-event-hyphenation": {
+      "count": 1
+    }
+  },
+  "src/components/Repeat/RepeatFirstLastSelect.vue": {
+    "no-console": {
+      "count": 1
+    },
+    "perfectionist/sort-imports": {
+      "count": 1
+    },
+    "vue/attribute-hyphenation": {
+      "count": 3
+    },
+    "vue/v-on-event-hyphenation": {
+      "count": 1
+    }
+  },
+  "src/components/Repeat/RepeatFreqInterval.vue": {
+    "no-console": {
+      "count": 1
+    },
+    "perfectionist/sort-imports": {
+      "count": 1
+    },
+    "vue/attribute-hyphenation": {
+      "count": 1
+    },
+    "vue/v-on-event-hyphenation": {
+      "count": 1
+    }
+  },
+  "src/components/Repeat/RepeatFreqMonthlyOptions.vue": {
+    "perfectionist/sort-imports": {
+      "count": 1
+    },
+    "vue/attribute-hyphenation": {
+      "count": 4
+    },
+    "vue/v-on-event-hyphenation": {
+      "count": 2
+    }
+  },
+  "src/components/Repeat/RepeatFreqSelect.vue": {
+    "perfectionist/sort-imports": {
+      "count": 1
+    },
+    "perfectionist/sort-named-imports": {
+      "count": 1
+    },
+    "vue/attribute-hyphenation": {
+      "count": 3
+    },
+    "vue/v-on-event-hyphenation": {
+      "count": 1
+    }
+  },
+  "src/components/Repeat/RepeatFreqYearlyOptions.vue": {
+    "no-console": {
+      "count": 1
+    },
+    "vue/attribute-hyphenation": {
+      "count": 4
+    },
+    "vue/v-on-event-hyphenation": {
+      "count": 2
+    }
+  },
+  "src/components/Repeat/RepeatOnTheSelect.vue": {
+    "vue/attribute-hyphenation": {
+      "count": 3
+    },
+    "vue/v-on-event-hyphenation": {
+      "count": 1
+    }
+  },
+  "src/components/SortorderDropdown.vue": {
+    "perfectionist/sort-imports": {
+      "count": 4
+    },
+    "vue/attribute-hyphenation": {
+      "count": 1
+    },
+    "vue/new-line-between-multi-line-property": {
+      "count": 7
+    }
+  },
+  "src/components/TaskBody.vue": {
+    "@stylistic/arrow-parens": {
+      "count": 3
+    },
+    "@stylistic/indent": {
+      "count": 48
+    },
+    "no-unused-vars": {
+      "count": 1
+    },
+    "perfectionist/sort-imports": {
+      "count": 13
+    },
+    "perfectionist/sort-named-imports": {
+      "count": 4
+    },
+    "vue/attribute-hyphenation": {
+      "count": 15
+    },
+    "vue/comma-dangle": {
+      "count": 1
+    },
+    "vue/new-line-between-multi-line-property": {
+      "count": 6
+    },
+    "vue/space-infix-ops": {
+      "count": 2
+    },
+    "vue/v-on-event-hyphenation": {
+      "count": 4
+    }
+  },
+  "src/components/TaskCheckbox.vue": {
+    "perfectionist/sort-imports": {
+      "count": 1
+    },
+    "vue/new-line-between-multi-line-property": {
+      "count": 7
+    },
+    "vue/quote-props": {
+      "count": 1
+    }
+  },
+  "src/components/TaskCreateDialog.vue": {
+    "@nextcloud/no-deprecated-library-props": {
+      "count": 1
+    },
+    "perfectionist/sort-imports": {
+      "count": 3
+    },
+    "perfectionist/sort-named-imports": {
+      "count": 1
+    },
+    "vue/new-line-between-multi-line-property": {
+      "count": 5
+    },
+    "vue/v-on-event-hyphenation": {
+      "count": 1
+    }
+  },
+  "src/components/TaskDragContainer.vue": {
+    "@stylistic/indent": {
+      "count": 17
+    },
+    "no-unused-vars": {
+      "count": 1
+    },
+    "perfectionist/sort-imports": {
+      "count": 1
+    },
+    "perfectionist/sort-named-imports": {
+      "count": 1
+    },
+    "vue/attribute-hyphenation": {
+      "count": 3
+    },
+    "vue/new-line-between-multi-line-property": {
+      "count": 5
+    }
+  },
+  "src/components/TaskStatusDisplay.vue": {
+    "@stylistic/exp-list-style": {
+      "count": 1
+    },
+    "@stylistic/function-paren-newline": {
+      "count": 2
+    },
+    "perfectionist/sort-imports": {
+      "count": 1
+    },
+    "vue/new-line-between-multi-line-property": {
+      "count": 8
+    },
+    "vue/space-infix-ops": {
+      "count": 4
+    }
+  },
+  "src/dashboard.js": {
+    "perfectionist/sort-imports": {
+      "count": 1
+    }
+  },
+  "src/filters/recurrenceRuleFormat.js": {
+    "@stylistic/indent": {
+      "count": 40
+    },
+    "no-unused-vars": {
+      "count": 1
+    },
+    "no-useless-assignment": {
+      "count": 1
+    },
+    "perfectionist/sort-named-imports": {
+      "count": 1
+    }
+  },
+  "src/helpers/selector.js": {
+    "antfu/top-level-function": {
+      "count": 1
+    },
+    "perfectionist/sort-imports": {
+      "count": 1
+    }
+  },
+  "src/main.js": {
+    "perfectionist/sort-imports": {
+      "count": 5
+    }
+  },
+  "src/mixins/editableItem.js": {
+    "@stylistic/max-statements-per-line": {
+      "count": 1
+    },
+    "no-unused-vars": {
+      "count": 1
+    },
+    "perfectionist/sort-imports": {
+      "count": 4
+    }
+  },
+  "src/models/alarm.js": {
+    "antfu/top-level-function": {
+      "count": 2
+    },
+    "no-console": {
+      "count": 1
+    },
+    "no-unused-vars": {
+      "count": 1
+    },
+    "perfectionist/sort-imports": {
+      "count": 1
+    }
+  },
+  "src/models/calendarObject.js": {
+    "antfu/top-level-function": {
+      "count": 2
+    },
+    "perfectionist/sort-imports": {
+      "count": 1
+    }
+  },
+  "src/models/principal.js": {
+    "antfu/top-level-function": {
+      "count": 1
+    }
+  },
+  "src/models/recurrenceRule.js": {
+    "@stylistic/indent": {
+      "count": 12
+    }
+  },
+  "src/models/syncStatus.js": {
+    "@stylistic/padded-blocks": {
+      "count": 2
+    }
+  },
+  "src/models/task.js": {
+    "@stylistic/arrow-parens": {
+      "count": 5
+    },
+    "@stylistic/function-paren-newline": {
+      "count": 2
+    },
+    "@stylistic/padded-blocks": {
+      "count": 2
+    },
+    "no-console": {
+      "count": 2
+    },
+    "no-unused-vars": {
+      "count": 2
+    },
+    "no-useless-assignment": {
+      "count": 1
+    },
+    "perfectionist/sort-imports": {
+      "count": 2
+    }
+  },
+  "src/router.js": {
+    "perfectionist/sort-imports": {
+      "count": 4
+    },
+    "perfectionist/sort-named-imports": {
+      "count": 2
+    }
+  },
+  "src/store/calendars.js": {
+    "@stylistic/arrow-parens": {
+      "count": 37
+    },
+    "@stylistic/function-paren-newline": {
+      "count": 4
+    },
+    "@stylistic/implicit-arrow-linebreak": {
+      "count": 5
+    },
+    "@stylistic/max-statements-per-line": {
+      "count": 1
+    },
+    "@stylistic/padded-blocks": {
+      "count": 2
+    },
+    "no-console": {
+      "count": 5
+    },
+    "no-unused-vars": {
+      "count": 1
+    },
+    "no-useless-assignment": {
+      "count": 1
+    },
+    "perfectionist/sort-imports": {
+      "count": 4
+    },
+    "prefer-const": {
+      "count": 1
+    }
+  },
+  "src/store/collections.js": {
+    "@stylistic/arrow-parens": {
+      "count": 5
+    },
+    "@stylistic/implicit-arrow-linebreak": {
+      "count": 1
+    },
+    "perfectionist/sort-imports": {
+      "count": 1
+    }
+  },
+  "src/store/principals.js": {
+    "perfectionist/sort-imports": {
+      "count": 1
+    }
+  },
+  "src/store/settings.js": {
+    "perfectionist/sort-imports": {
+      "count": 1
+    }
+  },
+  "src/store/store.js": {
+    "perfectionist/sort-imports": {
+      "count": 3
+    }
+  },
+  "src/store/storeHelper.js": {
+    "@stylistic/arrow-parens": {
+      "count": 1
+    },
+    "@stylistic/indent": {
+      "count": 66
+    },
+    "curly": {
+      "count": 6
+    },
+    "no-unused-vars": {
+      "count": 1
+    },
+    "perfectionist/sort-imports": {
+      "count": 2
+    },
+    "perfectionist/sort-named-exports": {
+      "count": 3
+    }
+  },
+  "src/store/tasks.js": {
+    "@stylistic/arrow-parens": {
+      "count": 12
+    },
+    "@stylistic/function-paren-newline": {
+      "count": 4
+    },
+    "@stylistic/implicit-arrow-linebreak": {
+      "count": 8
+    },
+    "@stylistic/padded-blocks": {
+      "count": 1
+    },
+    "curly": {
+      "count": 2
+    },
+    "no-console": {
+      "count": 12
+    },
+    "no-unused-vars": {
+      "count": 10
+    },
+    "perfectionist/sort-imports": {
+      "count": 3
+    },
+    "prefer-object-has-own": {
+      "count": 1
+    }
+  },
+  "src/talk.js": {
+    "no-console": {
+      "count": 1
+    },
+    "no-unused-vars": {
+      "count": 1
+    },
+    "no-useless-concat": {
+      "count": 1
+    },
+    "perfectionist/sort-imports": {
+      "count": 1
+    }
+  },
+  "src/utils/alarms.js": {
+    "@stylistic/indent": {
+      "count": 12
+    },
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "src/utils/color.js": {
+    "@stylistic/padded-blocks": {
+      "count": 1
+    }
+  },
+  "src/utils/dateStrings.js": {
+    "@stylistic/exp-list-style": {
+      "count": 6
+    },
+    "@stylistic/function-call-argument-newline": {
+      "count": 2
+    },
+    "@stylistic/function-paren-newline": {
+      "count": 4
+    },
+    "perfectionist/sort-named-imports": {
+      "count": 1
+    }
+  },
+  "src/utils/logger.js": {
+    "antfu/top-level-function": {
+      "count": 5
+    }
+  },
+  "src/utils/recurrence.js": {
+    "@stylistic/indent": {
+      "count": 16
+    }
+  },
+  "src/utils/router.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "src/utils/textToTask.js": {
+    "@stylistic/arrow-parens": {
+      "count": 1
+    },
+    "antfu/top-level-function": {
+      "count": 3
+    },
+    "no-use-before-define": {
+      "count": 5
+    }
+  },
+  "src/views/AppContent/Calendar.vue": {
+    "perfectionist/sort-imports": {
+      "count": 6
+    },
+    "vue/attribute-hyphenation": {
+      "count": 4
+    },
+    "vue/multi-word-component-names": {
+      "count": 1
+    },
+    "vue/new-line-between-multi-line-property": {
+      "count": 8
+    }
+  },
+  "src/views/AppContent/Collections.vue": {
+    "vue/multi-word-component-names": {
+      "count": 1
+    },
+    "vue/new-line-between-multi-line-property": {
+      "count": 1
+    }
+  },
+  "src/views/AppContent/General.vue": {
+    "@stylistic/arrow-parens": {
+      "count": 2
+    },
+    "perfectionist/sort-imports": {
+      "count": 2
+    },
+    "perfectionist/sort-named-imports": {
+      "count": 1
+    },
+    "vue/attribute-hyphenation": {
+      "count": 3
+    },
+    "vue/multi-word-component-names": {
+      "count": 1
+    },
+    "vue/new-line-between-multi-line-property": {
+      "count": 2
+    }
+  },
+  "src/views/AppContent/Week.vue": {
+    "@stylistic/arrow-parens": {
+      "count": 2
+    },
+    "perfectionist/sort-imports": {
+      "count": 3
+    },
+    "vue/attribute-hyphenation": {
+      "count": 2
+    },
+    "vue/multi-word-component-names": {
+      "count": 1
+    },
+    "vue/new-line-between-multi-line-property": {
+      "count": 2
+    }
+  },
+  "src/views/AppNavigation.vue": {
+    "@stylistic/arrow-parens": {
+      "count": 1
+    },
+    "@stylistic/function-paren-newline": {
+      "count": 2
+    },
+    "@stylistic/indent": {
+      "count": 18
+    },
+    "@stylistic/max-statements-per-line": {
+      "count": 2
+    },
+    "no-console": {
+      "count": 1
+    },
+    "perfectionist/sort-imports": {
+      "count": 6
+    },
+    "perfectionist/sort-named-imports": {
+      "count": 2
+    },
+    "vue/attribute-hyphenation": {
+      "count": 5
+    },
+    "vue/block-spacing": {
+      "count": 2
+    },
+    "vue/new-line-between-multi-line-property": {
+      "count": 16
+    },
+    "vue/v-on-event-hyphenation": {
+      "count": 2
+    }
+  },
+  "src/views/AppSidebar.vue": {
+    "@stylistic/arrow-parens": {
+      "count": 1
+    },
+    "@stylistic/indent": {
+      "count": 2
+    },
+    "curly": {
+      "count": 1
+    },
+    "no-console": {
+      "count": 1
+    },
+    "no-unused-vars": {
+      "count": 1
+    },
+    "perfectionist/sort-imports": {
+      "count": 10
+    },
+    "perfectionist/sort-named-imports": {
+      "count": 3
+    },
+    "vue/attribute-hyphenation": {
+      "count": 38
+    },
+    "vue/new-line-between-multi-line-property": {
+      "count": 36
+    },
+    "vue/space-in-parens": {
+      "count": 4
+    },
+    "vue/v-on-event-hyphenation": {
+      "count": 22
+    }
+  },
+  "src/views/Dashboard.vue": {
+    "@stylistic/arrow-parens": {
+      "count": 4
+    },
+    "@stylistic/exp-list-style": {
+      "count": 1
+    },
+    "@stylistic/function-paren-newline": {
+      "count": 1
+    },
+    "@stylistic/implicit-arrow-linebreak": {
+      "count": 1
+    },
+    "perfectionist/sort-imports": {
+      "count": 3
+    },
+    "perfectionist/sort-named-imports": {
+      "count": 2
+    },
+    "vue/attribute-hyphenation": {
+      "count": 8
+    },
+    "vue/multi-word-component-names": {
+      "count": 1
+    },
+    "vue/new-line-between-multi-line-property": {
+      "count": 9
+    }
+  },
+  "tests/assets/loadAsset.js": {
+    "antfu/top-level-function": {
+      "count": 1
+    }
+  },
+  "tests/javascript/unit/OC.js": {
+    "@stylistic/padded-blocks": {
+      "count": 2
+    },
+    "no-unused-vars": {
+      "count": 4
+    }
+  },
+  "tests/javascript/unit/components/TaskDragContainer.spec.js": {
+    "@stylistic/arrow-parens": {
+      "count": 15
+    },
+    "@stylistic/max-statements-per-line": {
+      "count": 14
+    },
+    "perfectionist/sort-imports": {
+      "count": 6
+    }
+  },
+  "tests/javascript/unit/models/task.spec.js": {
+    "curly": {
+      "count": 1
+    },
+    "perfectionist/sort-imports": {
+      "count": 3
+    },
+    "perfectionist/sort-named-imports": {
+      "count": 1
+    }
+  },
+  "tests/javascript/unit/setup.js": {
+    "n/no-unpublished-import": {
+      "count": 1
+    },
+    "no-unused-vars": {
+      "count": 2
+    },
+    "perfectionist/sort-imports": {
+      "count": 2
+    }
+  },
+  "tests/javascript/unit/setupStore.js": {
+    "@stylistic/arrow-parens": {
+      "count": 6
+    },
+    "@stylistic/function-paren-newline": {
+      "count": 2
+    },
+    "perfectionist/sort-imports": {
+      "count": 4
+    }
+  },
+  "tests/javascript/unit/store/storeHelper.spec.js": {
+    "@stylistic/max-statements-per-line": {
+      "count": 1
+    },
+    "perfectionist/sort-imports": {
+      "count": 3
+    },
+    "perfectionist/sort-named-imports": {
+      "count": 1
+    }
+  },
+  "tests/javascript/unit/utils/textToTask.spec.js": {
+    "perfectionist/sort-imports": {
+      "count": 1
+    }
+  },
+  "tests/javascript/unit/utils/url.spec.js": {
+    "perfectionist/sort-imports": {
+      "count": 1
+    }
+  },
+  "tests/javascript/unit/views/AppContent/General.spec.js": {
+    "perfectionist/sort-imports": {
+      "count": 4
+    }
+  },
+  "tests/javascript/unit/views/AppContent/Week.spec.js": {
+    "perfectionist/sort-imports": {
+      "count": 5
+    },
+    "perfectionist/sort-named-imports": {
+      "count": 1
+    }
+  },
+  "tests/javascript/unit/views/AppSidebar.spec.js": {
+    "perfectionist/sort-imports": {
+      "count": 3
+    }
+  }
+}
