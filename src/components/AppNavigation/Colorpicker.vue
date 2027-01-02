@@ -26,38 +26,32 @@ License along with this library. If not, see <http://www.gnu.org/licenses/>.
 -->
 
 <template>
-	<div class="colorpicker">
-		<ul class="colorpicker__list">
-			<li v-for="color in colors"
-				:key="color"
-				:class="{ selected: (color===selectedColor) }"
-				:style="{'background-color': color}"
-				@click="pick(color)" />
-			<li v-if="!supportsColorPicker"
-				:style="{'background-color': random}"
-				@click="randomizeColour">
-				<span class="icon icon-random" />
-			</li>
-			<label v-if="supportsColorPicker"
-				:style="{'background-color': selectedColor}"
-				class="color-selector">
-				<Eyedropper class="color-selector__icon" />
-				<input :value="selectedColor"
-					type="color"
-					class="color-selector__input"
-					@change="pick($event.target.value)">
-			</label>
-		</ul>
-	</div>
+	<NcColorPicker
+		:modelValue="selectedColor"
+		@update:modelValue="(color) => $emit('colorSelected', color)">
+		<NcButton
+			variant="tertiary"
+			alignment="start"
+			class="colorpicker"
+			wide>
+			<template #icon>
+				<span class="colorpicker__preview" :style="{ 'background-color': selectedColor }" />
+			</template>
+			{{ t('tasks', 'Change color') }}
+		</NcButton>
+	</NcColorPicker>
 </template>
 
 <script>
-import Eyedropper from 'vue-material-design-icons/Eyedropper.vue'
+import { translate as t } from '@nextcloud/l10n'
+import NcButton from '@nextcloud/vue/components/NcButton'
+import NcColorPicker from '@nextcloud/vue/components/NcColorPicker'
 
 export default {
 	name: 'Colorpicker',
 	components: {
-		Eyedropper,
+		NcButton,
+		NcColorPicker,
 	},
 	props: {
 		selectedColor: {
@@ -66,154 +60,17 @@ export default {
 		},
 	},
 	emits: ['colorSelected'],
-	data() {
-		return {
-			random: '#31CC7C',
-			colors: [
-				'#31CC7C',
-				'#317CCC',
-				'#FF7A66',
-				'#F1DB50',
-				'#7C31CC',
-				'#CC317C',
-				'#3A3B3D',
-				'#CACBCD',
-			],
-		}
-	},
 	methods: {
-		supportsColorPicker() {
-			const inputElement = document.createElement('input')
-			inputElement.setAttribute('type', 'color')
-			return inputElement.type === 'color'
-		},
-		randomizeColour() {
-			this.random = this.randColour()
-			this.pick(this.random)
-		},
-		pick(color) {
-			this.$emit('colorSelected', color)
-		},
-		/*
-		* Generate a random colour with the core generator
-		*/
-		randColour() {
-			if (typeof String.prototype.toHsl === 'function') {
-				return this.rgbToHex(this.hslToRgb(Math.random().toString().toHsl()))
-			} else {
-				return this.colors[Math.floor(Math.random() * this.colors.length)]
-			}
-		},
-		/*
-		* Convert rgb array to hex string
-		*/
-		rgbToHex(r, g, b) {
-			if (Array.isArray(r)) {
-				g = r[1]
-				b = r[2]
-				r = r[0]
-			}
-			return '#' + parseInt(r, 10).toString(16) + parseInt(g, 10).toString(16) + parseInt(b, 10).toString(16)
-		},
-
-		/* https://github.com/kayellpeee/hsl_rgb_converter
-		* expected hue range: [0, 360)
-		* expected saturation range: [0, 1]
-		* expected lightness range: [0, 1]
-		*/
-		hslToRgb(hue, saturation, lightness) {
-			// based on algorithm from http://en.wikipedia.org/wiki/HSL_and_HSV#Converting_to_RGB
-			if (Array.isArray(hue)) {
-				saturation = hue[1]
-				lightness = hue[2]
-				hue = hue[0]
-			}
-			if (hue === undefined) {
-				return [0, 0, 0]
-			}
-			saturation /= 100
-			lightness /= 100
-
-			const chroma = (1 - Math.abs((2 * lightness) - 1)) * saturation
-			let huePrime = hue / 60
-			const secondComponent = chroma * (1 - Math.abs((huePrime % 2) - 1))
-
-			huePrime = Math.floor(huePrime)
-			let red
-			let green
-			let blue
-
-			if (huePrime === 0) {
-				red = chroma
-				green = secondComponent
-				blue = 0
-			} else if (huePrime === 1) {
-				red = secondComponent
-				green = chroma
-				blue = 0
-			} else if (huePrime === 2) {
-				red = 0
-				green = chroma
-				blue = secondComponent
-			} else if (huePrime === 3) {
-				red = 0
-				green = secondComponent
-				blue = chroma
-			} else if (huePrime === 4) {
-				red = secondComponent
-				green = 0
-				blue = chroma
-			} else if (huePrime === 5) {
-				red = chroma
-				green = 0
-				blue = secondComponent
-			}
-
-			const lightnessAdjustment = lightness - (chroma / 2)
-			red += lightnessAdjustment
-			green += lightnessAdjustment
-			blue += lightnessAdjustment
-
-			return [Math.round(red * 255), Math.round(green * 255), Math.round(blue * 255)]
-		},
+		t,
 	},
 }
 </script>
 
 <style lang="scss" scoped>
-.colorpicker {
+.colorpicker__preview {
 	display: block;
-	height: auto;
-	padding-bottom: 3px;
-	padding-top: 3px;
-
-	&__list {
-		display: inline-flex;
-		flex-wrap: wrap;
-		width: 100%;
-		height: 100%;
-		text-align: center;
-		justify-content: center;
-		align-items: center;
-
-		.color-selector {
-			display: block;
-			height: 24px;
-			width: calc(100% / 9) !important;
-
-			&__input {
-				visibility: hidden;
-			}
-		}
-
-		li {
-			height: 24px;
-			width: calc(100% / 9) !important;
-
-			&.selected {
-				border: 1px solid black;
-			}
-		}
-	}
+	width: 20px;
+	height: 20px;
+	border-radius: 50%;
 }
 </style>

@@ -21,7 +21,7 @@ License along with this library. If not, see <http://www.gnu.org/licenses/>.
 
 <template>
 	<NcAppNavigationItem :id="'list_' + calendar.id"
-		v-click-outside="resetView"
+		v-click-outside="[resetView, { ignore: ['.v-popper__popper'] }]"
 		:calendar-id="calendar.id"
 		:to="{ name: 'calendars', params: { calendarId: calendar.id } }"
 		:name="calendar.displayName"
