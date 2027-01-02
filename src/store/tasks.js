@@ -1854,8 +1854,11 @@ const actions = {
 				return
 			}
 
-			// Convert RecurValue to ICAL.Recur to get the iterator
-			const icalRecur = freshTask.recurrenceRule.recurrenceRuleValue.toICALJs()
+			// Convert RecurValue to ICAL.Recur to get the iterator.
+			// The rule from the store is a reactive proxy, but ical.js recognizes its UTC and
+			// floating timezones by identity. Iterating the proxy fails if the rule has an UNTIL date,
+			// so we have to work on a clone.
+			const icalRecur = freshTask.recurrenceRule.recurrenceRuleValue.toICALJs().clone()
 
 			// Check if recurrence rule has a COUNT limit
 			// When using COUNT, the iterator counts from startTime, which breaks when we
@@ -1965,8 +1968,9 @@ const actions = {
 				// Save the updated master task
 				await context.dispatch('updateTask', freshTask)
 			} else {
-				// No more occurrences - keep task completed
-				// The exception will show as completed, master can be left as-is
+				// This was the last occurrence - mark the master task as completed
+				context.commit('setComplete', { task: freshTask, complete: 100 })
+				await context.dispatch('updateTask', freshTask)
 			}
 		} catch (error) {
 			console.error('Error handling recurring task completion:', error)
