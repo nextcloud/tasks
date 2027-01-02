@@ -100,7 +100,7 @@ export default {
 					id: 'default',
 					icon: 'Bookmark',
 					text: t('tasks', 'Relevance'),
-					hint: t('tasks', 'Sort by completed state, due date, priority, start date and summary.'),
+					hint: t('tasks', 'Sort by completed state, due date, priority, start date, created date and summary.'),
 				},
 				{
 					id: 'start',
