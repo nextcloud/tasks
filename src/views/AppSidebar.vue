@@ -212,6 +212,7 @@ License along with this library. If not, see <http://www.gnu.org/licenses/>.
 					:read-only="readOnly"
 					:min-value="0"
 					:max-value="100"
+					:step="5"
 					:color="task.complete > 0 ? '#4271a6' : null"
 					:task="task"
 					@set-value="({task, value}) => setPercentComplete({ task, complete: value })">
