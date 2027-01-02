@@ -177,6 +177,7 @@ export default {
 			}
 			this.deleting = false
 		},
+
 		/**
 		 * Requests to stop the running bulk deletion.
 		 * Tasks already deleted, or currently being deleted, are not affected;

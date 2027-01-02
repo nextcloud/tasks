@@ -418,9 +418,6 @@
     }
   },
   "src/components/DeleteCompletedModal.vue": {
-    "@stylistic/function-paren-newline": {
-      "count": 2
-    },
     "perfectionist/sort-imports": {
       "count": 2
     },

@@ -1,3 +1,7 @@
+import { shallowMount } from '@vue/test-utils'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { reactive } from 'vue'
+import { createStore } from 'vuex'
 /**
  * Nextcloud - Tasks
  *
@@ -22,14 +26,9 @@
 import DeleteCompletedModal from '../../../../src/components/DeleteCompletedModal.vue'
 import calendars from '../../../../src/store/calendars.js'
 import collections from '../../../../src/store/collections.js'
-import tasks from '../../../../src/store/tasks.js'
-import settings from '../../../../src/store/settings.js'
 import principals from '../../../../src/store/principals.js'
-
-import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { shallowMount } from '@vue/test-utils'
-import { createStore } from 'vuex'
-import { reactive } from 'vue'
+import settings from '../../../../src/store/settings.js'
+import tasks from '../../../../src/store/tasks.js'
 
 /**
  * Waits for pending promise callbacks (e.g. dispatched actions) to settle.
@@ -107,7 +106,9 @@ describe('DeleteCompletedModal.vue', () => {
 			readOnly: false,
 			tasks: calendarTasks,
 		})
-		Object.values(calendar.tasks).forEach((task) => { task.calendar = calendar })
+		Object.values(calendar.tasks).forEach((task) => {
+			task.calendar = calendar
+		})
 
 		const wrapper = shallowMount(DeleteCompletedModal, {
 			global: {
