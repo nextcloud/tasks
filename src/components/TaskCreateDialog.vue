@@ -90,6 +90,7 @@ License along with this library. If not, see <http://www.gnu.org/licenses/>.
 import CalendarPickerItem from './AppSidebar/CalendarPickerItem.vue'
 import client from '../services/cdav.js'
 
+import { loadState } from '@nextcloud/initial-state'
 import { translate as t } from '@nextcloud/l10n'
 import { generateUrl } from '@nextcloud/router'
 import NcButton from '@nextcloud/vue/components/NcButton'
@@ -178,8 +179,12 @@ export default {
 			await client.connect({ enableCalDAV: true })
 			await this.$store.dispatch('fetchCurrentUserPrincipal')
 			await this.$store.dispatch('getCalendarsAndTrashBin')
-			// TODO: Would be good to select the default calendar instead of the first one
-			this.pendingCalendar = this.writableCalendars[0]
+			// The settings are only loaded in the Tasks app itself, not in the dashboard or in Talk.
+			this.$store.commit('setSetting', {
+				type: 'defaultCalendarId',
+				value: loadState('tasks', 'defaultCalendarId', ''),
+			})
+			this.pendingCalendar = this.defaultCalendar
 			this.loading = false
 		},
 

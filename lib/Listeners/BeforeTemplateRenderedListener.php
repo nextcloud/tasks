@@ -27,7 +27,9 @@ declare(strict_types=1);
 
 namespace OCA\Tasks\Listeners;
 
+use OCA\Tasks\Service\SettingsService;
 use OCP\AppFramework\Http\Events\BeforeTemplateRenderedEvent;
+use OCP\AppFramework\Services\IInitialState;
 use OCP\EventDispatcher\Event;
 use OCP\EventDispatcher\IEventListener;
 use OCP\IRequest;
@@ -35,9 +37,13 @@ use OCP\Util;
 
 class BeforeTemplateRenderedListener implements IEventListener {
 	private $request;
+	private $settingsService;
+	private $initialState;
 
-	public function __construct(IRequest $request) {
+	public function __construct(IRequest $request, SettingsService $settingsService, IInitialState $initialState) {
 		$this->request = $request;
+		$this->settingsService = $settingsService;
+		$this->initialState = $initialState;
 	}
 
 	public function handle(Event $event): void {
@@ -51,6 +57,8 @@ class BeforeTemplateRenderedListener implements IEventListener {
 
 		$pathInfo = $this->request->getPathInfo();
 		if (strpos($pathInfo, '/call/') === 0 || strpos($pathInfo, '/apps/spreed') === 0) {
+			// The dialog to create a task preselects the default list
+			$this->initialState->provideInitialState('defaultCalendarId', $this->settingsService->get()['defaultCalendarId']);
 			Util::addScript('tasks', 'tasks-talk');
 			Util::addStyle('tasks', 'tasks-talk');
 			Util::addStyle('tasks', 'tasks-icon');

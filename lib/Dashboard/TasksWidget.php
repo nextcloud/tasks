@@ -26,6 +26,8 @@ declare(strict_types=1);
 namespace OCA\Tasks\Dashboard;
 
 use OCA\Tasks\AppInfo\Application;
+use OCA\Tasks\Service\SettingsService;
+use OCP\AppFramework\Services\IInitialState;
 use OCP\Dashboard\IWidget;
 use OCP\IL10N;
 
@@ -36,11 +38,25 @@ class TasksWidget implements IWidget {
 	private $l10n;
 
 	/**
+	 * @var SettingsService
+	 */
+	private $settingsService;
+
+	/**
+	 * @var IInitialState
+	 */
+	private $initialState;
+
+	/**
 	 * TasksWidget constructor.
 	 * @param IL10N $l10n
+	 * @param SettingsService $settingsService
+	 * @param IInitialState $initialState
 	 */
-	public function __construct(IL10N $l10n) {
+	public function __construct(IL10N $l10n, SettingsService $settingsService, IInitialState $initialState) {
 		$this->l10n = $l10n;
+		$this->settingsService = $settingsService;
+		$this->initialState = $initialState;
 	}
 
 	/**
@@ -82,6 +98,8 @@ class TasksWidget implements IWidget {
 	 * @inheritDoc
 	 */
 	public function load(): void {
+		// The dialog to create a task preselects the default list
+		$this->initialState->provideInitialState('defaultCalendarId', $this->settingsService->get()['defaultCalendarId']);
 		\OCP\Util::addScript('tasks', 'tasks-dashboard');
 		\OCP\Util::addStyle('tasks', 'tasks-dashboard');
 		\OCP\Util::addStyle('tasks', 'tasks-icon');
