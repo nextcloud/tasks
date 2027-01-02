@@ -992,6 +992,12 @@ export default {
 				margin: 0 !important;
 			}
 
+			// Show the full title of the task, also if it is long
+			&-header__mainname {
+				white-space: normal !important;
+				overflow-wrap: anywhere;
+			}
+
 			&-tabs {
 				min-height: 160px !important;
 

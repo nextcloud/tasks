@@ -844,7 +844,7 @@ $breakpoint-mobile: 1024px;
 		flex-direction: row;
 		flex-wrap: nowrap;
 		align-items: center;
-		height: var(--default-clickable-area);
+		min-height: var(--default-clickable-area);
 		position: relative;
 		background-color: var(--color-main-background);
 		border-top: 1px solid var(--color-border);
@@ -871,17 +871,25 @@ $breakpoint-mobile: 1024px;
 				margin: 0;
 				overflow: hidden;
 				position: relative;
-				white-space: nowrap;
+
+				// Show the tags below long titles if there is not much space
+				@media only screen and (max-width: $breakpoint-mobile) {
+					flex-wrap: wrap;
+				}
 
 				.summary {
 					cursor: text;
 					display: inline-flex;
-					overflow: hidden;
+					align-items: center;
+					min-width: 0;
+					min-height: var(--default-clickable-area);
 
 					span {
-						line-height: var(--default-clickable-area);
-						overflow: hidden;
-						text-overflow: ellipsis;
+						line-height: 20px;
+						padding-block: 4px;
+						min-width: 0;
+						// Wrap long titles instead of cutting them, also if they contain long words or links
+						overflow-wrap: anywhere;
 
 						// We need deep as it comes from a directive
 						:deep(a) {
@@ -896,6 +904,11 @@ $breakpoint-mobile: 1024px;
 					display: flex;
 					align-items: center;
 					max-width: 50%;
+
+					@media only screen and (max-width: $breakpoint-mobile) {
+						max-width: 100%;
+						min-height: var(--default-clickable-area);
+					}
 
 					.tag {
 						height: 28px;
