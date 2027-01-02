@@ -36,50 +36,10 @@ import moment from '@nextcloud/moment'
 
 import ICAL from 'ical.js'
 import { randomUUID } from '../utils/crypto.js'
-
-/**
- * Clone an ICAL.Time without triggering timezone lookups.
- * ical.js may not have all timezones registered, causing errors when
- * clone() tries to resolve timezone components.
- *
- * This function converts to local time first to handle the case where
- * the ICAL.Time is stored in UTC - we need the local hour values, not UTC.
- *
- * @param {ICAL.Time} time The ICAL.Time to clone
- * @param {boolean} [isDate] Override isDate property (optional)
- * @return {ICAL.Time} A new ICAL.Time with the same local values
- */
-function cloneTimeWithoutTimezone(time, isDate = null) {
-	let year = time.year
-	let month = time.month
-	let day = time.day
-	let hour = time.hour
-	let minute = time.minute
-	let second = time.second
-
-	// If the time is in UTC, convert to local time without triggering timezone lookups
-	// We check for UTC timezone by looking at the zone property
-	if (time.zone && time.zone.tzid === 'UTC') {
-		// Create a Date from UTC values, then extract local time components
-		const jsDate = new Date(Date.UTC(year, month - 1, day, hour, minute, second))
-		year = jsDate.getFullYear()
-		month = jsDate.getMonth() + 1
-		day = jsDate.getDate()
-		hour = jsDate.getHours()
-		minute = jsDate.getMinutes()
-		second = jsDate.getSeconds()
-	}
-
-	return new ICAL.Time({
-		year,
-		month,
-		day,
-		hour,
-		minute,
-		second,
-		isDate: isDate !== null ? isDate : time.isDate,
-	})
-}
+import {
+	buildCompletedOccurrenceTask,
+	getNextOccurrence,
+} from '../utils/recurrenceOccurrence.js'
 
 const state = {
 	tasks: {},
@@ -1248,11 +1208,22 @@ const actions = {
 	 * Sets the percent complete property of a task
 	 *
 	 * @param {object} context The store context
-	 * @param {Task} task The task to update
+	 * @param {object} data Destructuring object
+	 * @param {Task} data.task The task to update
+	 * @param {number} data.complete The completion percentage
 	 */
 	async setPercentComplete(context, { task, complete }) {
 		if (complete === task.complete) {
 			return
+		}
+		// Recurring tasks are completed as a whole occurrence. The handler
+		// creates a completed snapshot and advances the master task, so the
+		// original subtasks stay open for the next occurrence.
+		if (complete === 100 && task.isRecurring && task.recurrenceRule.recurrenceRuleValue) {
+			const handled = await context.dispatch('handleRecurringTaskCompletion', { task })
+			if (handled) {
+				return
+			}
 		}
 		if (complete < 100) {
 			// uncomplete the parent task
@@ -1267,12 +1238,6 @@ const actions = {
 					await context.dispatch('setPercentComplete', { task: subTask, complete: 100 })
 				}
 			}))
-
-			// Handle recurring tasks
-			if (task.isRecurring && task.recurrenceRule.recurrenceRuleValue) {
-				await context.dispatch('handleRecurringTaskCompletion', { task })
-				return // The handler will update the task
-			}
 		}
 		context.commit('setComplete', { task, complete })
 		context.dispatch('updateTask', task)
@@ -1497,6 +1462,14 @@ const actions = {
 					await context.dispatch('setStatus', { task: subTask, status: 'CANCELLED' })
 				}
 			}))
+		}
+		// Completing a recurring task through the status selector has to go
+		// through the same occurrence handling as the checkbox.
+		if (status === 'COMPLETED' && !task.completed && task.isRecurring && task.recurrenceRule.recurrenceRuleValue) {
+			const handled = await context.dispatch('handleRecurringTaskCompletion', { task })
+			if (handled) {
+				return
+			}
 		}
 		context.commit('setStatus', { task, status })
 		context.dispatch('updateTask', task)
@@ -1751,227 +1724,237 @@ const actions = {
 	},
 
 	/**
-	 * Handles completion of a recurring task by creating an exception instance with RECURRENCE-ID
-	 * This is compatible with Thunderbird and other CalDAV clients
+	 * Creates a completed snapshot of a recurring task occurrence.
+	 *
+	 * The snapshot is stored as an independent task with a fresh UID, so it
+	 * can coexist with the recurring master task in the calendar and in the
+	 * store. Subtasks are snapshot recursively and attached to the snapshot
+	 * parent, which keeps the original subtasks open for the next occurrence.
+	 *
+	 * The whole occurrence tree is built in memory first and then persisted in
+	 * one go. If any write fails, the snapshots that were already stored are
+	 * removed again, so a retry cannot leave duplicate completed occurrences.
+	 *
+	 * @param {object} context The store context
+	 * @param {object} data Destructuring object
+	 * @param {Task} data.task The task to snapshot
+	 * @param {Task|null} [data.parent] The snapshot parent, if any
+	 * @return {Promise<Task>} The created occurrence snapshot
+	 * @throws {Error} If the occurrence or any of its subtasks cannot be stored
+	 */
+	async createCompletedOccurrence(context, { task, parent = null }) {
+		if (!task || !task.calendar) {
+			throw new Error('Cannot snapshot a task without a calendar')
+		}
+
+		// A previous attempt may have left a completed occurrence on the
+		// server when its rollback failed. Refuse to create another one, so
+		// the user has to reconcile the existing snapshot first.
+		const existingSnapshot = Object.values(task.calendar.tasks || {}).find((search) => {
+			if (search === task || !search.completed) {
+				return false
+			}
+			const isSiblingOfMaster = search.vtodo.getAllProperties('related-to').some((property) => {
+				return property.getFirstParameter('reltype') === 'SIBLING'
+					&& property.getFirstValue() === task.uid
+			})
+			if (!isSiblingOfMaster) {
+				return false
+			}
+			const occurrenceDay = task.dueMoment.isValid() ? task.dueMoment : task.startMoment
+			const snapshotDay = search.dueMoment.isValid() ? search.dueMoment : search.startMoment
+			return occurrenceDay.isValid()
+				&& snapshotDay.isValid()
+				&& occurrenceDay.isSame(snapshotDay, 'day')
+		})
+		if (existingSnapshot) {
+			throw new Error('A completed occurrence of this task already exists')
+		}
+
+		const snapshots = []
+
+		/**
+		 * Builds the snapshot tree of a task and its subtasks in memory.
+		 *
+		 * @param {Task} source The task to snapshot
+		 * @param {Task|null} parentSnapshot The snapshot parent, if any
+		 * @return {Task} The snapshot of the given task
+		 */
+		const buildSnapshot = (source, parentSnapshot = null) => {
+			// Don't try to create tasks in read-only calendars
+			if (!source.calendar || source.calendar.readOnly) {
+				throw new Error('Cannot snapshot a task in a read-only calendar')
+			}
+			// Don't create tasks in shared calendars with access class not PUBLIC
+			if (source.calendar.isSharedWithMe && source.class !== 'PUBLIC') {
+				throw new Error('Cannot snapshot a task in a shared calendar with a non-public access class')
+			}
+
+			const snapshot = buildCompletedOccurrenceTask(source, {
+				parentUid: parentSnapshot ? parentSnapshot.uid : null,
+				siblingUid: source === task && source.isRecurring ? source.uid : null,
+			})
+			snapshots.push(snapshot)
+
+			Object.values(source.subTasks || {}).forEach((subTask) => {
+				buildSnapshot(subTask, snapshot)
+			})
+
+			return snapshot
+		}
+
+		const occurrence = buildSnapshot(task, parent)
+
+		const persistedSnapshots = []
+		try {
+			for (const snapshot of snapshots) {
+				const response = await snapshot.calendar.dav.createVObject(ICAL.stringify(snapshot.jCal))
+				snapshot.dav = response
+				snapshot.syncStatus = new SyncStatus('success', t('tasks', 'Successfully created the task.'))
+				context.commit('appendTask', snapshot)
+				context.commit('addTaskToCalendar', snapshot)
+
+				const parentLocal = context.getters.getTaskByUid(snapshot.related)
+				context.commit('addTaskToParent', { task: snapshot, parent: parentLocal })
+
+				persistedSnapshots.push(snapshot)
+			}
+		} catch (error) {
+			// Remove the snapshots that were already stored, so a retry starts
+			// from a clean state instead of duplicating completed occurrences.
+			// The snapshots are removed from the deepest subtask upwards. If a
+			// deletion fails, the rollback stops and keeps the remaining
+			// snapshots in the store, because they are still on the server.
+			for (const snapshot of persistedSnapshots.reverse()) {
+				try {
+					await snapshot.dav.delete()
+				} catch (cleanupError) {
+					console.error('Could not remove a partially created occurrence snapshot:', cleanupError)
+					snapshot.syncStatus = new SyncStatus('error', t('tasks', 'Could not delete the task.'))
+					break
+				}
+				const parentLocal = context.getters.getTaskByUid(snapshot.related)
+				context.commit('deleteTaskFromParent', { task: snapshot, parent: parentLocal })
+				context.commit('deleteTask', snapshot)
+				context.commit('deleteTaskFromCalendar', snapshot)
+			}
+			throw error
+		}
+
+		return occurrence
+	},
+
+	/**
+	 * Handles the completion of a recurring task occurrence.
+	 *
+	 * A completed snapshot of the current occurrence is persisted first. Only
+	 * after that succeeds is the master task advanced to the next occurrence
+	 * and reopened, so a failed save never loses the completion record.
 	 *
 	 * @param {object} context The store context
 	 * @param {object} data Destructuring object
 	 * @param {Task} data.task The task that was completed
+	 * @return {Promise<boolean>} Whether the occurrence was handled here
 	 */
 	async handleRecurringTaskCompletion(context, { task }) {
 		// Only process if task is recurring
 		if (!task.isRecurring || !task.recurrenceRule.recurrenceRuleValue) {
-			return
+			return false
 		}
 
+		// Get the instance date (the current due/start date)
+		const instanceDate = task.due || task.start
+
+		// Without a date there is no occurrence to advance to, the normal
+		// completion flow completes the master task instead.
+		if (!instanceDate) {
+			return false
+		}
+
+		let nextOccurrenceData
 		try {
-			// Get the instance date (the current due/start date)
-			const instanceDate = task.due || task.start
+			nextOccurrenceData = getNextOccurrence(task, instanceDate)
+		} catch (error) {
+			console.error('Error calculating the next occurrence of a recurring task:', error)
+			showError(t('tasks', 'Error processing recurring task'))
+			return true
+		}
 
-			if (!instanceDate) {
-				// Task has no date - just mark it complete without creating exception
-				console.warn('Recurring task has no due/start date - cannot create exception or advance to next occurrence')
-				context.commit('setComplete', { task, complete: 100 })
-				context.dispatch('updateTask', task)
-				return
-			}
+		// The last occurrence is completed by the normal completion flow,
+		// which also completes the remaining subtasks.
+		if (!nextOccurrenceData.nextMoment) {
+			return false
+		}
 
-			// Get the calendar
-			const calendar = task.calendar
-			if (!calendar) {
-				console.error('Cannot find calendar for task')
-				return
-			}
-
-			// Create a new exception VTODO for this completed instance
-			const comp = new ICAL.Component('vcalendar')
-			comp.updatePropertyWithValue('prodid', '-//Nextcloud Tasks')
-			comp.updatePropertyWithValue('version', '2.0')
-
-			const vtodo = new ICAL.Component('vtodo')
-			comp.addSubcomponent(vtodo)
-
-			// Copy properties from master task
-			vtodo.updatePropertyWithValue('uid', task.uid)
-			vtodo.updatePropertyWithValue('summary', task.summary)
-
-			if (task.description) {
-				vtodo.updatePropertyWithValue('description', task.description)
-			}
-			if (task.location) {
-				vtodo.updatePropertyWithValue('location', task.location)
-			}
-			if (task.url) {
-				vtodo.updatePropertyWithValue('url', task.url)
-			}
-			if (task.priority) {
-				vtodo.updatePropertyWithValue('priority', task.priority)
-			}
-			if (task.class) {
-				vtodo.updatePropertyWithValue('class', task.class)
-			}
-
-			// Set completion properties
-			vtodo.updatePropertyWithValue('status', 'COMPLETED')
-			vtodo.updatePropertyWithValue('percent-complete', 100)
-			const completedDate = ICAL.Time.now()
-			vtodo.updatePropertyWithValue('completed', completedDate)
-
-			// Set RECURRENCE-ID to mark this as an exception instance
-			const recurrenceId = cloneTimeWithoutTimezone(instanceDate)
-			vtodo.updatePropertyWithValue('recurrence-id', recurrenceId)
-
-			// Set the original due/start date for this instance
-			if (task.due) {
-				vtodo.updatePropertyWithValue('due', cloneTimeWithoutTimezone(task.due, task.allDay))
-			}
-			if (task.start) {
-				vtodo.updatePropertyWithValue('dtstart', cloneTimeWithoutTimezone(task.start, task.allDay))
-			}
-
-			// Set created and last-modified
-			vtodo.updatePropertyWithValue('created', ICAL.Time.now())
-			vtodo.updatePropertyWithValue('last-modified', ICAL.Time.now())
-			vtodo.updatePropertyWithValue('dtstamp', ICAL.Time.now())
-
-			// Create the exception task on the server
-			const vData = comp.toString()
-			await context.dispatch('appendTaskToCalendar', {
-				calendar,
-				taskData: vData,
-			})
-
-			// Reload the task to get fresh ETag after exception was created
-			const freshTask = context.getters.getTaskByUri(task.uri)
-			if (!freshTask) {
-				console.error('Cannot find task after creating exception')
-				return
-			}
-
-			// Now update the master task to show next occurrence
-			if (!freshTask.recurrenceRule?.recurrenceRuleValue) {
-				console.warn('Cannot advance recurring task: no recurrence rule value')
-				return
-			}
-
-			// Convert RecurValue to ICAL.Recur to get the iterator
-			const icalRecur = freshTask.recurrenceRule.recurrenceRuleValue.toICALJs()
-
-			// Check if recurrence rule has a COUNT limit
-			// When using COUNT, the iterator counts from startTime, which breaks when we
-			// advance the task's dates. We need to handle COUNT by decrementing it.
-			const hasCountLimit = icalRecur.count !== null && icalRecur.count > 0
-
-			// For COUNT-limited rules, check if we've reached the limit
-			if (hasCountLimit && icalRecur.count <= 1) {
-				// This is the last occurrence - mark master task as completed
-				freshTask.setComplete(100)
-				freshTask.setCompleted(true)
-				freshTask.setStatus('COMPLETED')
-				await context.dispatch('updateTask', freshTask)
-				return
-			}
-
-			// Create a floating time to avoid timezone lookup issues
-			// Recurrence rules operate on local time (e.g., "repeat daily" = same local time each day)
-			const startTime = cloneTimeWithoutTimezone(instanceDate)
-
-			const iterator = icalRecur.iterator(startTime)
-
-			// Get the first occurrence from the iterator
-			// The iterator returns occurrences >= startTime
-			let nextOccurrence = iterator.next()
-
-			// Check if the first occurrence matches the current instance date
-			// This happens when the instance date IS a valid occurrence of the rule
-			// (e.g., task on Sunday with rule "every Sunday")
-			// If it matches, we need to skip it and get the actual next occurrence
-			// If it doesn't match, the instance date is NOT a valid occurrence
-			// (e.g., task on Tuesday with rule "every Sunday"), and the first
-			// result is already the next valid occurrence we want
-			if (nextOccurrence
-				&& nextOccurrence.year === startTime.year
-				&& nextOccurrence.month === startTime.month
-				&& nextOccurrence.day === startTime.day) {
-				// Current date is a valid occurrence, skip to next
-				nextOccurrence = iterator.next()
-			}
-
-			// For UNTIL rules, this correctly returns null when we've passed the end date
-			// For COUNT rules, we ignore the iterator's count tracking since we handle it separately
-			if (nextOccurrence) {
-				// Build moment directly from floating time components to preserve local time
-				// toJSDate() on floating times interprets values as UTC, causing timezone shift
-				const nextMoment = moment({
-					year: nextOccurrence.year,
-					month: nextOccurrence.month - 1, // moment months are 0-indexed
-					date: nextOccurrence.day,
-					hour: nextOccurrence.hour,
-					minute: nextOccurrence.minute,
-					second: nextOccurrence.second,
-				})
-
-				// Calculate offset between start and due if both are set
-				let startOffset = null
-				if (freshTask.start && freshTask.due) {
-					const currentStart = freshTask.startMoment
-					const currentDue = freshTask.dueMoment
-					if (currentStart.isValid() && currentDue.isValid()) {
-						startOffset = currentDue.diff(currentStart)
-					}
-				}
-
-				// Update the appropriate date field
-				if (freshTask.due) {
-					context.commit('setDue', {
-						task: freshTask,
-						due: nextMoment,
-						allDay: freshTask.allDay,
-					})
-				} else if (freshTask.start) {
-					// If only start date exists, update that
-					context.commit('setStart', {
-						task: freshTask,
-						start: nextMoment,
-						allDay: freshTask.allDay,
-					})
-				}
-
-				// Update start date if both dates were set, maintaining the offset
-				if (freshTask.due && startOffset !== null) {
-					const nextStart = nextMoment.clone().subtract(startOffset, 'ms')
-					context.commit('setStart', {
-						task: freshTask,
-						start: nextStart,
-						allDay: freshTask.allDay,
-					})
-				}
-
-				// Reset completion status on master task
-				freshTask.setComplete(0)
-				freshTask.setCompleted(false)
-				freshTask.setStatus(null)
-
-				// Decrement COUNT if the rule has a count limit
-				// This ensures the count reflects remaining occurrences
-				if (hasCountLimit) {
-					const rruleProp = freshTask.vtodo.getFirstProperty('rrule')
-					if (rruleProp) {
-						const rruleValue = rruleProp.getFirstValue()
-						rruleValue.count = rruleValue.count - 1
-					}
-				}
-
-				// Save the updated master task
-				await context.dispatch('updateTask', freshTask)
-			} else {
-				// No more occurrences - keep task completed
-				// The exception will show as completed, master can be left as-is
+		// Persist the completed occurrence before touching the master task.
+		try {
+			const occurrence = await context.dispatch('createCompletedOccurrence', { task })
+			if (!occurrence) {
+				throw new Error('Could not create the completed occurrence')
 			}
 		} catch (error) {
-			console.error('Error handling recurring task completion:', error)
+			console.error('Error creating the completed occurrence of a recurring task:', error)
 			showError(t('tasks', 'Error processing recurring task'))
+			return true
 		}
+
+		const nextMoment = nextOccurrenceData.nextMoment
+
+		// Calculate offset between start and due if both are set
+		let startOffset = null
+		if (task.start && task.due) {
+			const currentStart = task.startMoment
+			const currentDue = task.dueMoment
+			if (currentStart.isValid() && currentDue.isValid()) {
+				startOffset = currentDue.diff(currentStart)
+			}
+		}
+
+		// Update the appropriate date field
+		if (task.due) {
+			context.commit('setDue', {
+				task,
+				due: nextMoment,
+				allDay: task.allDay,
+			})
+		} else if (task.start) {
+			// If only start date exists, update that
+			context.commit('setStart', {
+				task,
+				start: nextMoment,
+				allDay: task.allDay,
+			})
+		}
+
+		// Update start date if both dates were set, maintaining the offset
+		if (task.due && startOffset !== null) {
+			const nextStart = nextMoment.clone().subtract(startOffset, 'ms')
+			context.commit('setStart', {
+				task,
+				start: nextStart,
+				allDay: task.allDay,
+			})
+		}
+
+		// Reset completion status on master task
+		task.setComplete(0)
+		task.setCompleted(false)
+		task.setStatus(null)
+
+		// Decrement COUNT if the rule has a count limit
+		// This ensures the count reflects remaining occurrences
+		if (nextOccurrenceData.hasCountLimit) {
+			const rruleProp = task.vtodo.getFirstProperty('rrule')
+			if (rruleProp) {
+				const rruleValue = rruleProp.getFirstValue()
+				rruleValue.count = rruleValue.count - 1
+			}
+		}
+
+		// Save the updated master task
+		await context.dispatch('updateTask', task)
+
+		return true
 	},
 
 	/**
