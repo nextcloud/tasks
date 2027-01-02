@@ -197,7 +197,7 @@ License along with this library. If not, see <http://www.gnu.org/licenses/>.
 </template>
 
 <script>
-import { overdue, sort, searchSubTasks, isTaskInList } from '../store/storeHelper.js'
+import { overdue, sort, searchSubTasks, isTaskInList, momentToICALTime } from '../store/storeHelper.js'
 import TaskCheckbox from './TaskCheckbox.vue'
 import TaskStatusDisplay from './TaskStatusDisplay.vue'
 import TaskDragContainer from './TaskDragContainer.vue'
@@ -713,6 +713,14 @@ export default {
 			}
 			if (this.collectionId === 'current') {
 				taskProperties.start = moment().format('YYYY-MM-DDTHH:mm:ss')
+			}
+			// Take over the due date of the parent task, unless the collection requires a different one
+			// or the subtask would be due before it starts.
+			const { dueMoment, allDay } = this.task
+			const isDueBeforeStart = taskProperties.start && dueMoment.isBefore(moment(), allDay ? 'day' : undefined)
+			if (dueMoment.isValid() && !taskProperties.due && !isDueBeforeStart) {
+				taskProperties.due = momentToICALTime(dueMoment, allDay)
+				taskProperties.allDay = allDay
 			}
 			return taskProperties
 		},
