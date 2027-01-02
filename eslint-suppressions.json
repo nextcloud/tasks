@@ -307,11 +307,6 @@
       "count": 7
     }
   },
-  "src/components/AppSidebar/MultiselectOption.vue": {
-    "vue/new-line-between-multi-line-property": {
-      "count": 2
-    }
-  },
   "src/components/AppSidebar/NotesItem.vue": {
     "@stylistic/function-paren-newline": {
       "count": 2
@@ -1098,16 +1093,16 @@
       "count": 3
     },
     "vue/attribute-hyphenation": {
-      "count": 38
+      "count": 34
     },
     "vue/new-line-between-multi-line-property": {
-      "count": 36
+      "count": 35
     },
     "vue/space-in-parens": {
       "count": 4
     },
     "vue/v-on-event-hyphenation": {
-      "count": 22
+      "count": 21
     }
   },
   "src/views/Dashboard.vue": {
