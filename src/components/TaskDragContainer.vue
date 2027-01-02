@@ -36,6 +36,8 @@ License along with this library. If not, see <http://www.gnu.org/licenses/>.
 </template>
 
 <script>
+import { showSuccess } from '@nextcloud/dialogs'
+import { translate as t } from '@nextcloud/l10n'
 import Task from '../models/task.js'
 import { sort } from '../store/storeHelper.js'
 
@@ -179,6 +181,7 @@ export default {
 				}
 				sortedTasks.forEach((task, order) => this.setSortOrder({ task, order }))
 				this.$store.dispatch('setSetting', { type: 'sortOrder', value: 'manual' })
+				showSuccess(t('tasks', 'Sort order changed to manual.'))
 				return
 			}
 			/**
