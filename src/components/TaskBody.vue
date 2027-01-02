@@ -230,6 +230,7 @@ import Undo from 'vue-material-design-icons/Undo.vue'
 import { vOnClickOutside as ClickOutside } from '@vueuse/components'
 import { mapGetters, mapActions, mapMutations } from 'vuex'
 
+import { priorityClass } from '../utils/priority.js'
 import { textToTask } from '../utils/textToTask.js'
 import CreateMultipleTasksDialog from './CreateMultipleTasksDialog.vue'
 
@@ -381,16 +382,7 @@ export default {
 		},
 
 		priorityClass() {
-			if (+this.task.priority > 5) {
-				return 'priority--low'
-			}
-			if (+this.task.priority === 5) {
-				return 'priority--medium'
-			}
-			if (+this.task.priority > 0) {
-				return 'priority--high'
-			}
-			return null
+			return priorityClass(this.task.priority)
 		},
 
 		hasCompletedSubtasks() {
