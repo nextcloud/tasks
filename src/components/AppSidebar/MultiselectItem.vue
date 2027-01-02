@@ -156,7 +156,8 @@ export default {
 				width: 100%;
 				height: var(--default-clickable-area);
 				margin:  0;
-				padding: 0;
+				// Align with the other properties, needs to overwrite the styles of NcSelect
+				padding: 0 !important;
 				border: none;
 			}
 
@@ -176,7 +177,8 @@ export default {
 			}
 
 			&__search {
-				padding-left: 44px;
+				// Leave space for the icon, needs to overwrite the styles of NcSelect
+				padding-inline-start: calc(var(--default-clickable-area) + 4px) !important;
 				margin: 0;
 				height: var(--default-clickable-area) !important;
 				line-height: var(--default-clickable-area);
