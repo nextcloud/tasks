@@ -1900,16 +1900,16 @@ const actions = {
 			// For UNTIL rules, this correctly returns null when we've passed the end date
 			// For COUNT rules, we ignore the iterator's count tracking since we handle it separately
 			if (nextOccurrence) {
-				// Build moment directly from floating time components to preserve local time
+				// Build the date directly from floating time components to preserve local time
 				// toJSDate() on floating times interprets values as UTC, causing timezone shift
-				const nextMoment = moment({
-					year: nextOccurrence.year,
-					month: nextOccurrence.month - 1, // moment months are 0-indexed
-					date: nextOccurrence.day,
-					hour: nextOccurrence.hour,
-					minute: nextOccurrence.minute,
-					second: nextOccurrence.second,
-				})
+				const nextMoment = dayjs(new Date(
+					nextOccurrence.year,
+					nextOccurrence.month - 1, // months are 0-indexed
+					nextOccurrence.day,
+					nextOccurrence.hour,
+					nextOccurrence.minute,
+					nextOccurrence.second,
+				))
 
 				// Calculate offset between start and due if both are set
 				let startOffset = null

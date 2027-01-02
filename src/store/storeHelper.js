@@ -25,11 +25,9 @@
  */
 'use strict'
 
-import Task from '../models/task.js'
-
 import dayjs from 'dayjs'
-
 import ICAL from 'ical.js'
+import Task from '../models/task.js'
 
 /**
  * Returns if a task belongs to a list

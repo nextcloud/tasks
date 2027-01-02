@@ -99,15 +99,15 @@ License along with this library. If not, see <http://www.gnu.org/licenses/>.
 </template>
 
 <script>
-import { NcActions, NcActionButton, NcButton, NcModal } from '@nextcloud/vue'
 import { translate as t, translatePlural as n } from '@nextcloud/l10n'
+import { NcActionButton, NcActions, NcButton, NcModal } from '@nextcloud/vue'
+import dayjs from 'dayjs'
 import Delete from 'vue-material-design-icons/Delete.vue'
-import RepeatFreqInterval from '../Repeat/RepeatFreqInterval.vue'
-import RepeatFreqWeeklyOptions from '../Repeat/RepeatFreqWeeklyOptions.vue'
-import RepeatFreqMonthlyOptions from '../Repeat/RepeatFreqMonthlyOptions.vue'
-import RepeatFreqYearlyOptions from '../Repeat/RepeatFreqYearlyOptions.vue'
 import RepeatEndRepeat from '../Repeat/RepeatEndRepeat.vue'
-import moment from '@nextcloud/moment'
+import RepeatFreqInterval from '../Repeat/RepeatFreqInterval.vue'
+import RepeatFreqMonthlyOptions from '../Repeat/RepeatFreqMonthlyOptions.vue'
+import RepeatFreqWeeklyOptions from '../Repeat/RepeatFreqWeeklyOptions.vue'
+import RepeatFreqYearlyOptions from '../Repeat/RepeatFreqYearlyOptions.vue'
 
 export default {
 	name: 'RecurrenceItem',
@@ -273,7 +273,7 @@ export default {
 
 			// Initialize byDay with current day if WEEKLY but no days selected
 			if (rule.frequency === 'WEEKLY' && byDay.length === 0) {
-				byDay = [dayMap[moment().day()]]
+				byDay = [dayMap[dayjs().day()]]
 			}
 
 			this.localRule = {
@@ -295,20 +295,20 @@ export default {
 			if (frequency === 'WEEKLY') {
 				// Set current day as default (0=Sunday, 1=Monday, etc.)
 				const dayMap = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA']
-				const dayOfWeek = dayMap[moment().day()]
+				const dayOfWeek = dayMap[dayjs().day()]
 				this.localRule.byDay = [dayOfWeek]
 				this.localRule.byMonthDay = []
 				this.localRule.byMonth = []
 				this.localRule.bySetPosition = null
 			} else if (frequency === 'MONTHLY') {
 				this.localRule.byDay = []
-				this.localRule.byMonthDay = [moment().date()]
+				this.localRule.byMonthDay = [dayjs().date()]
 				this.localRule.byMonth = []
 				this.localRule.bySetPosition = null
 			} else if (frequency === 'YEARLY') {
 				this.localRule.byDay = []
-				this.localRule.byMonthDay = [moment().date()]
-				this.localRule.byMonth = [moment().month() + 1]
+				this.localRule.byMonthDay = [dayjs().date()]
+				this.localRule.byMonth = [dayjs().month() + 1]
 				this.localRule.bySetPosition = null
 			} else {
 				this.localRule.byDay = []
@@ -362,13 +362,13 @@ export default {
 			this.localRule.byMonthDay = []
 			this.localRule.bySetPosition = 1
 			const dayMap = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA']
-			this.localRule.byDay = [dayMap[moment().day()]]
+			this.localRule.byDay = [dayMap[dayjs().day()]]
 		},
 
 		changeToByDayMonthly() {
 			this.localRule.bySetPosition = null
 			this.localRule.byDay = []
-			this.localRule.byMonthDay = [moment().date()]
+			this.localRule.byMonthDay = [dayjs().date()]
 		},
 
 		// Yearly options
@@ -389,13 +389,13 @@ export default {
 			this.localRule.byMonthDay = []
 			this.localRule.bySetPosition = 1
 			const dayMap = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA']
-			this.localRule.byDay = [dayMap[moment().day()]]
+			this.localRule.byDay = [dayMap[dayjs().day()]]
 		},
 
 		changeToByDayYearly() {
 			this.localRule.bySetPosition = null
 			this.localRule.byDay = []
-			this.localRule.byMonthDay = [moment().date()]
+			this.localRule.byMonthDay = [dayjs().date()]
 		},
 
 		// End repeat options
@@ -407,7 +407,7 @@ export default {
 		changeToUntil() {
 			this.localRule.count = null
 			// Default to 1 month from now
-			const until = moment().add(1, 'month').toDate()
+			const until = dayjs().add(1, 'month').toDate()
 			this.localRule.until = until
 		},
 

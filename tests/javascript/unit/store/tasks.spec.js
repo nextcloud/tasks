@@ -1,10 +1,10 @@
-import { describe, it, expect } from 'vitest'
-import { createStore } from 'vuex'
-import { loadICS } from '../../../assets/loadAsset.js'
-import tasksModule from '../../../../src/store/tasks.js'
-import Task from '../../../../src/models/task.js'
 import dayjs from 'dayjs'
 import ICAL from 'ical.js'
+import { describe, expect, it } from 'vitest'
+import { createStore } from 'vuex'
+import Task from '../../../../src/models/task.js'
+import tasksModule from '../../../../src/store/tasks.js'
+import { loadICS } from '../../../assets/loadAsset.js'
 
 const store = createStore({
 	modules: {
@@ -13,7 +13,6 @@ const store = createStore({
 })
 
 describe('Tasks Store - setDue', () => {
-
 	it('should set due date with allDay flag true', () => {
 		const task = new Task(loadICS('vcalendars/vcalendar-default'), {})
 		const dueDate = dayjs('2024-12-25 14:30:00')
@@ -88,7 +87,6 @@ describe('Tasks Store - setDue', () => {
 })
 
 describe('Tasks Store - setStart', () => {
-
 	it('should set start date with allDay flag true', () => {
 		const task = new Task(loadICS('vcalendars/vcalendar-default'), {})
 		const startDate = dayjs('2024-01-15')

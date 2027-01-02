@@ -22,7 +22,12 @@
 
 import { translate as t, translatePlural as n } from '@nextcloud/l10n'
 import dayjs from 'dayjs'
+import duration from 'dayjs/plugin/duration'
+import relativeTime from 'dayjs/plugin/relativeTime'
 import { convertTimeZone } from './alarms.js'
+
+dayjs.extend(duration)
+dayjs.extend(relativeTime)
 
 /**
  * Returns a formatted string for the due date
@@ -200,7 +205,7 @@ export function formatAlarm(alarm, isAllDay, currentUserTimezone, locale) {
 				}
 			}
 
-			const time = moment.duration(Math.abs(alarm.relativeTrigger), 'seconds').locale(locale).humanize()
+			const time = dayjs.duration(Math.abs(alarm.relativeTrigger), 'seconds').locale(locale).humanize()
 
 			if (alarm.relativeTrigger < 0) {
 				if (alarm.relativeIsRelatedToStart) {
