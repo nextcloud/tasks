@@ -104,8 +104,6 @@ appstore: clean build-js-production
 	rsync -av .	$(appstore_build_directory) \
 	--exclude=/.git \
 	--exclude=/.github \
-	--exclude=/.babelrc \
-	--exclude=/.babelrc.js \
 	--exclude=/.codecov.yml \
 	--exclude=/.editorconfig \
 	--exclude=/eslint.config.js \
@@ -123,7 +121,6 @@ appstore: clean build-js-production
 	--exclude=/.travis.yml \
 	--exclude=/.tx \
 	--exclude=/.v8flags*.json \
-	--exclude=/babel.config.cjs \
 	--exclude=/build.xml \
 	--exclude=/clover.integration.xml \
 	--exclude=/clover.unit.xml \
